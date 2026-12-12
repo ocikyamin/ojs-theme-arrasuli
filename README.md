@@ -1,11 +1,11 @@
 # Tema AY Ar-Rasuli
 
-Tema kustom [Open Journal Systems](https://pkp.sfu.ca/software/ojs/) 3.5 untuk jurnal **AR-RASULI: Jurnal Kajian Tarbiyah Islamiyah**. Dirancang mobile-first, siap PWA, dan seluruh aset dimuat lokal tanpa CDN.
+Tema kustom [Open Journal Systems](https://pkp.sfu.ca/software/ojs/) 3.5 untuk jurnal **AR-RASULI: Jurnal Kajian Tarbiyah Islamiyah**. Dirancang mobile-first, PWA-ready, dan seluruh asset dimuat secara lokal tanpa CDN.
 
 | | |
 |---|---|
-| **Pengembang** | Abdul Yamin, S.Pd., M.Kom |
-| **Versi** | 0.1.0.0 |
+| **Developer** | Abdul Yamin, S.Pd., M.Kom |
+| **Version** | 0.1.0.0 |
 | **Kompatibilitas** | OJS 3.5.x |
 | **Kategori** | `plugins.themes` |
 
@@ -13,23 +13,23 @@ Tema kustom [Open Journal Systems](https://pkp.sfu.ca/software/ojs/) 3.5 untuk j
 
 ## Daftar Isi
 
-1. [Deskripsi](#deskripsi)
-2. [Fitur](#fitur)
-3. [Stack Teknologi](#stack-teknologi)
-4. [Persyaratan](#persyaratan)
+1. [Overview](#overview)
+2. [Fitur Utama](#fitur-utama)
+3. [Tech Stack](#tech-stack)
+4. [Requirements](#requirements)
 5. [Instalasi](#instalasi)
-6. [Pengembangan Aset](#pengembangan-aset)
-7. [Pengaturan Tema](#pengaturan-tema)
+6. [Build dan Development](#build-dan-development)
+7. [Theme Options](#theme-options)
 8. [PWA](#pwa)
-9. [Struktur Proyek](#struktur-proyek)
+9. [Struktur Project](#struktur-project)
 10. [Troubleshooting](#troubleshooting)
-11. [Lisensi dan Kredit](#lisensi-dan-kredit)
+11. [License dan Credits](#license-dan-credits)
 
 ---
 
-## Deskripsi
+## Overview
 
-Tema AY Ar-Rasuli mengusung identitas akademik bernuansa *royal* dengan palet maroon dan gold, tipografi Plus Jakarta Sans, Inter, dan Amiri, serta motif geometris Rub el Hizb. Tema meng-override 44 template frontend OJS (komponen, objek, dan halaman) tanpa mengubah alur inti OJS seperti submission, login, registrasi, pencarian, dan unduhan galley.
+Tema AY Ar-Rasuli mengusung identitas akademik bernuansa *royal* dengan palet maroon dan gold, tipografi Plus Jakarta Sans, Inter, dan Amiri, serta motif geometris Rub el Hizb. Tema ini override 44 template frontend OJS (components, objects, dan pages) tanpa mengubah core flow OJS seperti submission, login, register, search, dan download galley.
 
 Nama tampilan dan deskripsi tema diambil dari locale:
 
@@ -40,46 +40,46 @@ plugins.themes.ayarrasuli.description
 
 Tersedia dalam bahasa Indonesia (`id`), Inggris (`en`), dan `en_US`.
 
-## Fitur
+## Fitur Utama
 
 - **Desain royal maroon/gold** dengan aksen Arab opsional pada hero dan navbar.
-- **Mode warna light, dark, dan system** dengan persistensi `localStorage` dan class `dark`.
-- **Homepage dinamis**: hero, pencarian, strip metrik (DOI, indeksasi, waktu review, ISSN), edisi terkini, daftar artikel, pengumuman, dan sidebar.
-- **Halaman artikel**: tab abstrak, metadata, galley/PDF, serta modal sitasi dengan tombol salin.
-- **PWA lokal**: manifest dan service worker yang disajikan melalui endpoint PHP, plus tombol install.
+- **Color mode light, dark, dan system** dengan persistence `localStorage` dan class `dark`.
+- **Homepage dinamis**: hero, search, metric strip (DOI, indexing, review time, ISSN), current issue, daftar artikel, announcements, dan sidebar.
+- **Halaman artikel**: abstract tab, metadata, galley/PDF, serta citation modal dengan tombol copy.
+- **PWA lokal**: manifest dan service worker yang disajikan melalui endpoint PHP, plus install button.
 - **Admin-manageable**: seluruh teks utama dapat diubah lewat Theme Options tanpa menyentuh kode.
 - **Menu area khusus tema**: `arrasuliFooter` dan `arrasuliQuickLinks`.
-- **Mobile-first dan aksesibel**: target sentuh minimal 44px, focus state, skip link, dan dukungan `prefers-reduced-motion`.
-- **Tanpa CDN**: font, ikon, CSS, dan JavaScript dibundel dari dependensi lokal.
+- **Mobile-first dan aksesibel**: touch target minimal 44px, focus state, skip link, dan dukungan `prefers-reduced-motion`.
+- **Tanpa CDN**: font, icon, CSS, dan JavaScript di-bundle dari dependency lokal.
 
-## Stack Teknologi
+## Tech Stack
 
-| Lapisan | Teknologi |
+| Layer | Teknologi |
 |---|---|
 | Plugin | PHP, `PKP\plugins\ThemePlugin` |
 | Template | Smarty (OJS 3.5) |
 | Build | Vite 8, PostCSS, Autoprefixer |
 | Styling | Tailwind CSS 3 |
-| Interaksi | Vue 3, SweetAlert2 |
-| Ikon | Boxicons |
+| Interaction | Vue 3, SweetAlert2 |
+| Icon | Boxicons |
 | Font | `@fontsource` untuk Plus Jakarta Sans, Inter, dan Amiri |
 | PWA | Web App Manifest dan Service Worker |
 
-## Persyaratan
+## Requirements
 
-| Kebutuhan | Versi |
+| Kebutuhan | Version |
 |---|---|
 | OJS | 3.5.x |
 | PHP | 8.1+ |
-| Node.js | 20.19+ atau 22.12+ (khusus build aset) |
+| Node.js | 20.19+ atau 22.12+ (khusus build asset) |
 | npm | 10+ |
 | HTTPS | Wajib untuk aktivasi PWA |
 
-Node.js dan npm hanya diperlukan saat mengubah atau membangun ulang aset. Runtime OJS tetap berjalan dengan PHP/Smarty.
+Node.js dan npm hanya diperlukan saat mengubah atau build ulang asset. Runtime OJS tetap berjalan dengan PHP/Smarty.
 
 ## Instalasi
 
-### Melalui Plugin Gallery
+### Via Plugin Gallery
 
 Apabila tema tersedia di Plugin Gallery OJS:
 
@@ -87,15 +87,15 @@ Apabila tema tersedia di Plugin Gallery OJS:
 2. Cari **AY Ar-Rasuli**, lalu klik **Install**.
 3. Aktifkan tema pada halaman **Plugins**.
 
-### Instalasi Manual
+### Manual Installation
 
-1. Unduh rilis atau salin direktori tema ke instalasi OJS:
+1. Download release atau salin direktori tema ke instalasi OJS:
 
    ```text
    {OJS_ROOT}/plugins/themes/ayarrasuli/
    ```
 
-2. Pastikan folder rilis sudah dibangun sehingga berisi:
+2. Pastikan folder release sudah di-build dan berisi:
 
    ```text
    resources/dist/theme.js
@@ -103,49 +103,49 @@ Apabila tema tersedia di Plugin Gallery OJS:
    resources/dist/fonts/
    ```
 
-3. Masuk ke area admin OJS dan buka **Settings → Website → Plugins**.
+3. Masuk ke admin area OJS dan buka **Settings → Website → Plugins**.
 4. Aktifkan **AY Ar-Rasuli Theme**.
 5. Buka **Settings → Website → Appearance**, pilih **AY Ar-Rasuli Theme**, lalu simpan.
-6. Sesuaikan konten melalui Theme Options (lihat [Pengaturan Tema](#pengaturan-tema)).
+6. Sesuaikan konten melalui Theme Options (lihat [Theme Options](#theme-options)).
 
 > Catatan: nama direktori harus alfanumerik. Gunakan `ayarrasuli`; nama dengan tanda hubung seperti `ay-arrasuli` ditolak oleh `PluginRegistry` OJS.
 
-## Pengembangan Aset
+## Build dan Development
 
-Aset tema dibangun dari `resources/src/` ke `resources/dist/`. Jangan mengedit isi `resources/dist/` secara manual karena akan tertimpa saat build berikutnya.
+Asset tema di-build dari `resources/src/` ke `resources/dist/`. Jangan mengedit isi `resources/dist/` secara manual karena akan tertimpa saat build berikutnya.
 
-### Persiapan
+### Setup
 
 ```bash
 cd plugins/themes/ayarrasuli
 npm install
 ```
 
-### Perintah
+### Scripts npm
 
-| Perintah | Fungsi |
+| Script | Deskripsi |
 |---|---|
-| `npm run dev` | Build mode pengembangan dengan `vite build --watch`. |
-| `npm run build` | Build produksi ke `resources/dist/`. |
+| `npm run dev` | Development build dengan `vite build --watch`. |
+| `npm run build` | Production build ke `resources/dist/`. |
 | `npm run check` | Audit referensi CDN/HTTP eksternal pada source, template, dan PWA. |
 
-### Keluaran Build
+### Output Build
 
 ```text
 resources/dist/
-├── app.css      # Tailwind + token desain + @font-face
-├── theme.js     # Bundle IIFE (Vue, SweetAlert2, logika tema)
-└── fonts/       # Font dan ikon lokal
+├── app.css      # Tailwind + design token + @font-face
+├── theme.js     # IIFE bundle (Vue, SweetAlert2, logika tema)
+└── fonts/       # Font dan icon lokal
 ```
 
-Selalu jalankan build produksi dan `npm run check` sebelum merilis:
+Selalu jalankan production build dan `npm run check` sebelum release:
 
 ```bash
 npm run build
 npm run check
 ```
 
-## Pengaturan Tema
+## Theme Options
 
 Semua opsi didefinisikan melalui `AyArrasuliThemePlugin::init()` menggunakan `addOption()` dan muncul di **Settings → Website → Appearance** saat tema aktif. Opsi yang dikosongkan akan memakai locale atau data konteks jurnal sebagai fallback.
 
@@ -153,19 +153,19 @@ Semua opsi didefinisikan melalui `AyArrasuliThemePlugin::init()` menggunakan `ad
 
 | Opsi | Deskripsi |
 |---|---|
-| `defaultColorMode` | Mode warna awal: `light`, `dark`, atau `system`. |
-| `showHero` | Tampilkan atau sembunyikan hero beranda. |
+| `defaultColorMode` | Default color mode: `light`, `dark`, atau `system`. |
+| `showHero` | Tampilkan atau sembunyikan hero di homepage. |
 | `heroTagline` | Label singkat di atas judul hero. |
 | `heroTitle` | Judul utama hero. |
 | `heroSubtitle` | Teks pendukung di bawah judul. |
 | `heroBadgeLabel` | Teks badge di atas hero. |
 | `heroArabicTitle` | Aksen judul berbahasa Arab. |
 | `brandArabicAccent` | Aksen Arab di samping nama jurnal pada navbar. |
-| `showHeroSearch` | Tampilkan form pencarian pada hero. |
-| `showHeroMetrics` | Tampilkan strip metrik pada hero. |
-| `heroDoiPrefix` | Prefiks DOI, misalnya `10.12345`. |
-| `heroIndexing` | Teks indeksasi, misalnya `SINTA, Garuda, Google Scholar`. |
-| `heroReviewTime` | Informasi waktu review, misalnya `4-6 Minggu`. |
+| `showHeroSearch` | Tampilkan search form pada hero. |
+| `showHeroMetrics` | Tampilkan metric strip pada hero. |
+| `heroDoiPrefix` | Prefix DOI, misalnya `10.12345`. |
+| `heroIndexing` | Teks indexing, misalnya `SINTA, Garuda, Google Scholar`. |
+| `heroReviewTime` | Informasi review time, misalnya `4-6 Minggu`. |
 
 ### Call to Action
 
@@ -176,13 +176,13 @@ Semua opsi didefinisikan melalui `AyArrasuliThemePlugin::init()` menggunakan `ad
 | `secondaryCtaLabel` | Label tombol sekunder. |
 | `secondaryCtaUrl` | URL tombol sekunder. |
 
-### Beranda dan PWA
+### Homepage dan PWA
 
 | Opsi | Deskripsi |
 |---|---|
-| `showAnnouncements` | Tampilkan bagian pengumuman di beranda. |
+| `showAnnouncements` | Tampilkan bagian announcements di homepage. |
 | `enablePwa` | Aktifkan manifest, service worker, dan dukungan install. |
-| `showInstallButton` | Tampilkan tombol install aplikasi saat browser mendukung. |
+| `showInstallButton` | Tampilkan install button saat browser mendukung. |
 
 ### Footer
 
@@ -193,50 +193,50 @@ Semua opsi didefinisikan melalui `AyArrasuliThemePlugin::init()` menggunakan `ad
 | `footerPhone` | Nomor telepon. |
 | `footerNote` | Catatan tambahan pada footer. |
 
-### Menu Area
+### Menu Areas
 
-Area navigasi didaftarkan melalui `addMenuArea()` dan diisi dari **Settings → Website → Setup → Navigation**:
+Menu area didaftarkan melalui `addMenuArea()` dan diisi dari **Settings → Website → Setup → Navigation**:
 
 | Area | Kegunaan |
 |---|---|
 | `primary` | Navigasi utama. |
 | `user` | Menu pengguna. |
-| `arrasuliFooter` | Tautan pada footer. |
-| `arrasuliQuickLinks` | Tautan cepat footer. |
+| `arrasuliFooter` | Link pada footer. |
+| `arrasuliQuickLinks` | Quick links footer. |
 
 ## PWA
 
 Dukungan PWA diaktifkan melalui opsi `enablePwa` dan hanya dimuat saat tema aktif.
 
-- **Manifest**: `resources/pwa/manifest.php` mengirim `application/manifest+json` dengan `start_url`, `scope`, nama jurnal, dan ikon lokal 192/512.
+- **Manifest**: `resources/pwa/manifest.php` mengirim `application/manifest+json` dengan `start_url`, `scope`, nama jurnal, dan icon lokal 192/512.
 - **Service Worker**: `resources/pwa/sw.php` mengirim `Service-Worker-Allowed` lalu memuat `resources/pwa/sw.js`.
 - **Registrasi**: `main.js` mendaftarkan service worker hanya pada HTTPS (atau `localhost`) dan saat konfigurasi `swUrl` tersedia.
-- **Strategi cache**: navigasi HTML menggunakan *network-first*; aset statis menggunakan *cache-first* dengan pembaruan latar. Request non-GET serta rute `login`, `submissions`, `management`, `dashboard`, `admin`, dan `api` tidak di-cache.
-- **Install prompt**: tombol install memanfaatkan event `beforeinstallprompt` dan disembunyikan pada mode `standalone`.
+- **Cache strategy**: navigasi HTML menggunakan *network-first*; static asset menggunakan *cache-first* dengan background update. Request non-GET serta route `login`, `submissions`, `management`, `dashboard`, `admin`, dan `api` tidak di-cache.
+- **Install prompt**: install button memanfaatkan event `beforeinstallprompt` dan disembunyikan pada mode `standalone`.
 
-Agar PWA dapat dipasang, situs harus diakses melalui HTTPS dan manifest harus valid.
+Agar PWA dapat di-install, situs harus diakses melalui HTTPS dan manifest harus valid.
 
-## Struktur Proyek
+## Struktur Project
 
 ```text
 plugins/themes/ayarrasuli/
-├── AyArrasuliThemePlugin.php   # Kelas plugin, opsi, dan registrasi aset
+├── AyArrasuliThemePlugin.php   # Class plugin, theme options, dan registrasi asset
 ├── index.php                   # Entry point plugin
 ├── version.xml                 # Metadata plugin
-├── package.json                # Dependensi dan skrip build
+├── package.json                # Dependency dan script build
 ├── vite.config.js              # Konfigurasi Vite
-├── tailwind.config.js          # Token desain Tailwind
+├── tailwind.config.js          # Design token Tailwind
 ├── postcss.config.js
 ├── locale/
 │   ├── en/locale.po
 │   ├── en_US/locale.po
 │   └── id/locale.po
 ├── resources/
-│   ├── src/                    # Sumber CSS dan JavaScript
-│   ├── dist/                   # Hasil build (dipakai OJS)
+│   ├── src/                    # Source CSS dan JavaScript
+│   ├── dist/                   # Build output (dipakai OJS)
 │   ├── fonts/                  # Font lokal
 │   ├── images/                 # Motif dan ornament
-│   └── pwa/                    # Manifest, service worker, ikon
+│   └── pwa/                    # Manifest, service worker, icon
 ├── scripts/
 │   └── check-no-cdn.mjs        # Audit referensi CDN
 └── templates/
@@ -252,18 +252,18 @@ Direktori `plan/` dan `.skill/` berisi referensi desain lokal dan tidak disertak
 
 | Gejala | Penyebab dan solusi |
 |---|---|
-| Perubahan tampilan tidak muncul | Jalankan `npm run build`, lalu kosongkan cache browser. |
+| Perubahan tampilan tidak muncul | Jalankan `npm run build`, lalu clear cache browser. |
 | Tema tidak terdeteksi | Pastikan folder bernama `ayarrasuli` dan `version.xml` sesuai. |
-| Tombol install PWA tidak muncul | Situs harus HTTPS, `enablePwa` dan `showInstallButton` aktif, serta browser mendukung `beforeinstallprompt`. |
-| Service worker tidak terdaftar | Periksa HTTPS, scope `sw.php`, dan konsol browser. |
+| Install button PWA tidak muncul | Situs harus HTTPS, `enablePwa` dan `showInstallButton` aktif, serta browser mendukung `beforeinstallprompt`. |
+| Service worker tidak terdaftar | Periksa HTTPS, scope `sw.php`, dan console browser. |
 | Audit CDN gagal | Hapus referensi eksternal yang dilaporkan `npm run check`. |
-| Aset 404 setelah deploy | Pastikan `resources/dist/` ikut terunggah dan izin baca benar. |
+| Asset 404 setelah deploy | Pastikan `resources/dist/` ikut ter-upload dan permission baca benar. |
 
-## Lisensi dan Kredit
+## License dan Credits
 
-**Pengembang tema:** Abdul Yamin, S.Pd., M.Kom
+**Developer tema:** Abdul Yamin, S.Pd., M.Kom
 
-- Kode tema: `UNLICENSED` sesuai `package.json`. Penambahan berkas `LICENSE` diperlukan bila tema akan didistribusikan ulang.
+- Kode tema: `UNLICENSED` sesuai `package.json`. Penambahan file `LICENSE` diperlukan bila tema akan didistribusikan ulang.
 - Font Plus Jakarta Sans, Inter, dan Amiri: SIL Open Font License (OFL).
 - Boxicons: MIT License.
 - SweetAlert2: MIT License.
