@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <defs>
+    <style>
+      .s{fill:none;stroke:#D4AF37;stroke-width:1;stroke-opacity:0.18}
+    </style>
+  </defs>
+  <g class="s">
+    <g transform="translate(80 80)">
+      <polygon points="0,-52 14,-14 52,0 14,14 0,52 -14,14 -52,0 -14,-14"/>
+      <polygon points="0,-36 36,0 0,36 -36,0" transform="rotate(45)"/>
+      <circle r="10"/>
+    </g>
+    <g transform="translate(0 0)">
+      <polygon points="0,-52 14,-14 52,0 14,14 0,52 -14,14 -52,0 -14,-14"/>
+      <polygon points="0,-36 36,0 0,36 -36,0" transform="rotate(45)"/>
+    </g>
+    <g transform="translate(160 0)">
+      <polygon points="0,-52 14,-14 52,0 14,14 0,52 -14,14 -52,0 -14,-14"/>
+      <polygon points="0,-36 36,0 0,36 -36,0" transform="rotate(45)"/>
+    </g>
+    <g transform="translate(0 160)">
+      <polygon points="0,-52 14,-14 52,0 14,14 0,52 -14,14 -52,0 -14,-14"/>
+      <polygon points="0,-36 36,0 0,36 -36,0" transform="rotate(45)"/>
+    </g>
+    <g transform="translate(160 160)">
+      <polygon points="0,-52 14,-14 52,0 14,14 0,52 -14,14 -52,0 -14,-14"/>
+      <polygon points="0,-36 36,0 0,36 -36,0" transform="rotate(45)"/>
+    </g>
+  </g>
+</svg>

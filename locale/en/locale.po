@@ -1,0 +1,342 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: ayarrasuli\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-12 00:00+0000\n"
+"PO-Revision-Date: 2026-12-12 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "plugins.themes.ayarrasuli.name"
+msgstr "AY Ar-Rasuli Theme"
+
+msgid "plugins.themes.ayarrasuli.description"
+msgstr "Royal academic theme for AR-RASULI (OJS 3.5), mobile-first and PWA-ready."
+
+msgid "plugins.themes.ayarrasuli.option.defaultColorMode.label"
+msgstr "Default color mode"
+
+msgid "plugins.themes.ayarrasuli.option.defaultColorMode.description"
+msgstr "Default appearance when a visitor has no saved preference."
+
+msgid "plugins.themes.ayarrasuli.option.defaultColorMode.light"
+msgstr "Light"
+
+msgid "plugins.themes.ayarrasuli.option.defaultColorMode.dark"
+msgstr "Dark"
+
+msgid "plugins.themes.ayarrasuli.option.defaultColorMode.system"
+msgstr "System"
+
+msgid "plugins.themes.ayarrasuli.option.showHero.label"
+msgstr "Homepage hero"
+
+msgid "plugins.themes.ayarrasuli.option.showHero.option"
+msgstr "Show hero section on homepage"
+
+msgid "plugins.themes.ayarrasuli.option.heroTagline.label"
+msgstr "Hero tagline"
+
+msgid "plugins.themes.ayarrasuli.option.heroTagline.description"
+msgstr "Short label above the hero title. Leave empty to use journal context."
+
+msgid "plugins.themes.ayarrasuli.option.heroTitle.label"
+msgstr "Hero title"
+
+msgid "plugins.themes.ayarrasuli.option.heroTitle.description"
+msgstr "Main homepage heading. Leave empty to use the journal name."
+
+msgid "plugins.themes.ayarrasuli.option.heroSubtitle.label"
+msgstr "Hero subtitle"
+
+msgid "plugins.themes.ayarrasuli.option.heroSubtitle.description"
+msgstr "Supporting text below the hero title. Leave empty to use the journal description."
+
+msgid "plugins.themes.ayarrasuli.option.primaryCtaLabel.label"
+msgstr "Primary button label"
+
+msgid "plugins.themes.ayarrasuli.option.primaryCtaUrl.label"
+msgstr "Primary button URL"
+
+msgid "plugins.themes.ayarrasuli.option.primaryCtaUrl.description"
+msgstr "Leave empty to use the default submissions page."
+
+msgid "plugins.themes.ayarrasuli.option.secondaryCtaLabel.label"
+msgstr "Secondary button label"
+
+msgid "plugins.themes.ayarrasuli.option.secondaryCtaUrl.label"
+msgstr "Secondary button URL"
+
+msgid "plugins.themes.ayarrasuli.option.secondaryCtaUrl.description"
+msgstr "Leave empty to use the current issue page."
+
+msgid "plugins.themes.ayarrasuli.option.showAnnouncements.label"
+msgstr "Announcements"
+
+msgid "plugins.themes.ayarrasuli.option.showAnnouncements.option"
+msgstr "Show announcements section on homepage"
+
+msgid "plugins.themes.ayarrasuli.option.enablePwa.label"
+msgstr "Progressive Web App (PWA)"
+
+msgid "plugins.themes.ayarrasuli.option.enablePwa.description"
+msgstr "Enable manifest and service worker for installable, app-like experience."
+
+msgid "plugins.themes.ayarrasuli.option.enablePwa.option"
+msgstr "Enable PWA"
+
+msgid "plugins.themes.ayarrasuli.option.showInstallButton.label"
+msgstr "Install button"
+
+msgid "plugins.themes.ayarrasuli.option.showInstallButton.description"
+msgstr "Show install button on homepage when the app is installable."
+
+msgid "plugins.themes.ayarrasuli.option.showInstallButton.option"
+msgstr "Show install button"
+
+msgid "plugins.themes.ayarrasuli.option.footerAddress.label"
+msgstr "Footer address"
+
+msgid "plugins.themes.ayarrasuli.option.footerEmail.label"
+msgstr "Footer email"
+
+msgid "plugins.themes.ayarrasuli.option.footerPhone.label"
+msgstr "Footer phone"
+
+msgid "plugins.themes.ayarrasuli.option.footerNote.label"
+msgstr "Footer note"
+
+msgid "plugins.themes.ayarrasuli.skipToContent"
+msgstr "Skip to content"
+
+msgid "plugins.themes.ayarrasuli.nav.menu"
+msgstr "Menu"
+
+msgid "plugins.themes.ayarrasuli.nav.primary"
+msgstr "Primary navigation"
+
+msgid "plugins.themes.ayarrasuli.nav.user"
+msgstr "User navigation"
+
+msgid "plugins.themes.ayarrasuli.hero.defaultTagline"
+msgstr "Journal of Islamic Education Studies"
+
+msgid "plugins.themes.ayarrasuli.hero.defaultPrimaryCta"
+msgstr "Submit Manuscript"
+
+msgid "plugins.themes.ayarrasuli.hero.defaultSecondaryCta"
+msgstr "Current Issue"
+
+msgid "plugins.themes.ayarrasuli.install.label"
+msgstr "Install App"
+
+msgid "plugins.themes.ayarrasuli.install.labelShort"
+msgstr "Install"
+
+msgid "plugins.themes.ayarrasuli.install.installed"
+msgstr "App installed"
+
+msgid "plugins.themes.ayarrasuli.install.unavailable"
+msgstr "Install not available"
+
+msgid "plugins.themes.ayarrasuli.install.dismiss"
+msgstr "Dismiss install message"
+
+msgid "plugins.themes.ayarrasuli.colorMode.light"
+msgstr "Light mode"
+
+msgid "plugins.themes.ayarrasuli.colorMode.dark"
+msgstr "Dark mode"
+
+msgid "plugins.themes.ayarrasuli.section.currentIssue"
+msgstr "Current Issue"
+
+msgid "plugins.themes.ayarrasuli.section.latestArticles"
+msgstr "Latest Articles"
+
+msgid "plugins.themes.ayarrasuli.section.announcements"
+msgstr "Announcements"
+
+msgid "plugins.themes.ayarrasuli.section.about"
+msgstr "About the Journal"
+
+msgid "plugins.themes.ayarrasuli.empty.articles"
+msgstr "No articles have been published yet."
+
+msgid "plugins.themes.ayarrasuli.empty.issue"
+msgstr "No issue is available yet."
+
+msgid "plugins.themes.ayarrasuli.footer.quickLinks"
+msgstr "Quick Links"
+
+msgid "plugins.themes.ayarrasuli.footer.contact"
+msgstr "Contact"
+
+msgid "plugins.themes.ayarrasuli.footer.copyright"
+msgstr "All rights reserved."
+
+msgid "plugins.themes.ayarrasuli.colorMode.toggle"
+msgstr "Toggle color mode"
+
+msgid "plugins.themes.ayarrasuli.hero.ariaLabel"
+msgstr "Journal introduction"
+
+msgid "plugins.themes.ayarrasuli.hero.journalIdentity"
+msgstr "Journal Identity"
+
+msgid "plugins.themes.ayarrasuli.section.currentIssueEyebrow"
+msgstr "Latest Publication"
+
+msgid "plugins.themes.ayarrasuli.section.announcementsEyebrow"
+msgstr "Updates"
+
+msgid "plugins.themes.ayarrasuli.label.issn"
+msgstr "ISSN"
+
+msgid "plugins.themes.ayarrasuli.section.archiveEyebrow"
+msgstr "Publication Archive"
+
+msgid "plugins.themes.ayarrasuli.section.searchEyebrow"
+msgstr "Find Articles"
+
+msgid "plugins.themes.ayarrasuli.section.accountEyebrow"
+msgstr "User Account"
+
+msgid "plugins.themes.ayarrasuli.section.submissionsEyebrow"
+msgstr "Author Guidance"
+
+msgid "plugins.themes.ayarrasuli.option.heroBadgeLabel.label"
+msgstr "Hero badge label"
+
+msgid "plugins.themes.ayarrasuli.option.heroBadgeLabel.description"
+msgstr "Short text shown in the hero badge. Leave empty to use locale default."
+
+msgid "plugins.themes.ayarrasuli.option.heroArabicTitle.label"
+msgstr "Hero Arabic title"
+
+msgid "plugins.themes.ayarrasuli.option.heroArabicTitle.description"
+msgstr "Optional Arabic accent next to the hero title. Leave empty to hide."
+
+msgid "plugins.themes.ayarrasuli.option.showHeroSearch.label"
+msgstr "Hero search"
+
+msgid "plugins.themes.ayarrasuli.option.showHeroSearch.option"
+msgstr "Show search form in hero"
+
+msgid "plugins.themes.ayarrasuli.option.showHeroMetrics.label"
+msgstr "Hero metrics"
+
+msgid "plugins.themes.ayarrasuli.option.showHeroMetrics.option"
+msgstr "Show metrics strip in hero"
+
+msgid "plugins.themes.ayarrasuli.option.heroDoiPrefix.label"
+msgstr "DOI prefix"
+
+msgid "plugins.themes.ayarrasuli.option.heroDoiPrefix.description"
+msgstr "Example: 10.12345. Leave empty to hide."
+
+msgid "plugins.themes.ayarrasuli.option.heroIndexing.label"
+msgstr "Indexing text"
+
+msgid "plugins.themes.ayarrasuli.option.heroIndexing.description"
+msgstr "Example: SINTA, Garuda, Google Scholar."
+
+msgid "plugins.themes.ayarrasuli.option.heroReviewTime.label"
+msgstr "Review time"
+
+msgid "plugins.themes.ayarrasuli.option.heroReviewTime.description"
+msgstr "Example: 4-6 Weeks / Double Blind."
+
+msgid "plugins.themes.ayarrasuli.hero.defaultBadge"
+msgstr "PEER-REVIEWED • OPEN ACCESS • ISLAMIC EDUCATION"
+
+msgid "plugins.themes.ayarrasuli.hero.searchPlaceholder"
+msgstr "Search articles, authors, keywords, or DOI..."
+
+msgid "plugins.themes.ayarrasuli.hero.searchButton"
+msgstr "Search"
+
+msgid "plugins.themes.ayarrasuli.hero.latestIssue"
+msgstr "Latest Issue"
+
+msgid "plugins.themes.ayarrasuli.hero.readCurrentIssue"
+msgstr "Read Current Issue"
+
+msgid "plugins.themes.ayarrasuli.hero.metricDoi"
+msgstr "DOI Prefix"
+
+msgid "plugins.themes.ayarrasuli.hero.metricIndexing"
+msgstr "Indexing"
+
+msgid "plugins.themes.ayarrasuli.hero.metricReview"
+msgstr "Review Time"
+
+msgid "plugins.themes.ayarrasuli.hero.metricIssnOnline"
+msgstr "e-ISSN"
+
+msgid "plugins.themes.ayarrasuli.hero.metricIssnPrint"
+msgstr "p-ISSN"
+
+msgid "plugins.themes.ayarrasuli.option.brandArabicAccent.label"
+msgstr "Brand Arabic accent"
+
+msgid "plugins.themes.ayarrasuli.option.brandArabicAccent.description"
+msgstr "Optional Arabic text next to the journal name in the navbar. Leave empty to hide."
+
+msgid "plugins.themes.ayarrasuli.article.backToIssue"
+msgstr "Back to Issue"
+
+msgid "plugins.themes.ayarrasuli.article.openAccess"
+msgstr "Open Access"
+
+msgid "plugins.themes.ayarrasuli.article.pages"
+msgstr "Pages"
+
+msgid "plugins.themes.ayarrasuli.article.published"
+msgstr "Published"
+
+msgid "plugins.themes.ayarrasuli.article.received"
+msgstr "Received"
+
+msgid "plugins.themes.ayarrasuli.article.accepted"
+msgstr "Accepted"
+
+msgid "plugins.themes.ayarrasuli.article.abstract"
+msgstr "Abstract"
+
+msgid "plugins.themes.ayarrasuli.article.keywords"
+msgstr "Keywords"
+
+msgid "plugins.themes.ayarrasuli.article.references"
+msgstr "References"
+
+msgid "plugins.themes.ayarrasuli.article.fullText"
+msgstr "Article Full Text"
+
+msgid "plugins.themes.ayarrasuli.article.download"
+msgstr "Download"
+
+msgid "plugins.themes.ayarrasuli.article.cite"
+msgstr "Cite This Article"
+
+msgid "plugins.themes.ayarrasuli.article.copyCitation"
+msgstr "Copy Citation"
+
+msgid "plugins.themes.ayarrasuli.article.copied"
+msgstr "Copied"
+
+msgid "plugins.themes.ayarrasuli.article.howToCite"
+msgstr "How to Cite"
+
+msgid "plugins.themes.ayarrasuli.article.metadata"
+msgstr "Article Information"
+
+msgid "plugins.themes.ayarrasuli.article.details"
+msgstr "Details"
+
+msgid "plugins.themes.ayarrasuli.article.authorAffiliation"
+msgstr "Author Affiliation"

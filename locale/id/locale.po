@@ -1,0 +1,342 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: ayarrasuli\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-12 00:00+0000\n"
+"PO-Revision-Date: 2026-12-12 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: id\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "plugins.themes.ayarrasuli.name"
+msgstr "Tema AY Ar-Rasuli"
+
+msgid "plugins.themes.ayarrasuli.description"
+msgstr "Tema akademik royal untuk AR-RASULI (OJS 3.5), mobile-first dan siap PWA."
+
+msgid "plugins.themes.ayarrasuli.option.defaultColorMode.label"
+msgstr "Mode warna default"
+
+msgid "plugins.themes.ayarrasuli.option.defaultColorMode.description"
+msgstr "Tampilan awal saat pengunjung belum memiliki preferensi tersimpan."
+
+msgid "plugins.themes.ayarrasuli.option.defaultColorMode.light"
+msgstr "Terang"
+
+msgid "plugins.themes.ayarrasuli.option.defaultColorMode.dark"
+msgstr "Gelap"
+
+msgid "plugins.themes.ayarrasuli.option.defaultColorMode.system"
+msgstr "Sistem"
+
+msgid "plugins.themes.ayarrasuli.option.showHero.label"
+msgstr "Hero beranda"
+
+msgid "plugins.themes.ayarrasuli.option.showHero.option"
+msgstr "Tampilkan bagian hero di beranda"
+
+msgid "plugins.themes.ayarrasuli.option.heroTagline.label"
+msgstr "Tagline hero"
+
+msgid "plugins.themes.ayarrasuli.option.heroTagline.description"
+msgstr "Label singkat di atas judul hero. Kosongkan untuk memakai konteks jurnal."
+
+msgid "plugins.themes.ayarrasuli.option.heroTitle.label"
+msgstr "Judul hero"
+
+msgid "plugins.themes.ayarrasuli.option.heroTitle.description"
+msgstr "Judul utama beranda. Kosongkan untuk memakai nama jurnal."
+
+msgid "plugins.themes.ayarrasuli.option.heroSubtitle.label"
+msgstr "Subjudul hero"
+
+msgid "plugins.themes.ayarrasuli.option.heroSubtitle.description"
+msgstr "Teks pendukung di bawah judul hero. Kosongkan untuk memakai deskripsi jurnal."
+
+msgid "plugins.themes.ayarrasuli.option.primaryCtaLabel.label"
+msgstr "Label tombol utama"
+
+msgid "plugins.themes.ayarrasuli.option.primaryCtaUrl.label"
+msgstr "URL tombol utama"
+
+msgid "plugins.themes.ayarrasuli.option.primaryCtaUrl.description"
+msgstr "Kosongkan untuk memakai halaman pengiriman naskah bawaan."
+
+msgid "plugins.themes.ayarrasuli.option.secondaryCtaLabel.label"
+msgstr "Label tombol sekunder"
+
+msgid "plugins.themes.ayarrasuli.option.secondaryCtaUrl.label"
+msgstr "URL tombol sekunder"
+
+msgid "plugins.themes.ayarrasuli.option.secondaryCtaUrl.description"
+msgstr "Kosongkan untuk memakai halaman edisi terkini."
+
+msgid "plugins.themes.ayarrasuli.option.showAnnouncements.label"
+msgstr "Pengumuman"
+
+msgid "plugins.themes.ayarrasuli.option.showAnnouncements.option"
+msgstr "Tampilkan bagian pengumuman di beranda"
+
+msgid "plugins.themes.ayarrasuli.option.enablePwa.label"
+msgstr "Progressive Web App (PWA)"
+
+msgid "plugins.themes.ayarrasuli.option.enablePwa.description"
+msgstr "Aktifkan manifest dan service worker untuk pengalaman seperti aplikasi yang dapat dipasang."
+
+msgid "plugins.themes.ayarrasuli.option.enablePwa.option"
+msgstr "Aktifkan PWA"
+
+msgid "plugins.themes.ayarrasuli.option.showInstallButton.label"
+msgstr "Tombol pasang aplikasi"
+
+msgid "plugins.themes.ayarrasuli.option.showInstallButton.description"
+msgstr "Tampilkan tombol pasang di beranda saat aplikasi dapat dipasang."
+
+msgid "plugins.themes.ayarrasuli.option.showInstallButton.option"
+msgstr "Tampilkan tombol pasang aplikasi"
+
+msgid "plugins.themes.ayarrasuli.option.footerAddress.label"
+msgstr "Alamat footer"
+
+msgid "plugins.themes.ayarrasuli.option.footerEmail.label"
+msgstr "Email footer"
+
+msgid "plugins.themes.ayarrasuli.option.footerPhone.label"
+msgstr "Telepon footer"
+
+msgid "plugins.themes.ayarrasuli.option.footerNote.label"
+msgstr "Catatan footer"
+
+msgid "plugins.themes.ayarrasuli.skipToContent"
+msgstr "Loncat ke konten"
+
+msgid "plugins.themes.ayarrasuli.nav.menu"
+msgstr "Menu"
+
+msgid "plugins.themes.ayarrasuli.nav.primary"
+msgstr "Navigasi utama"
+
+msgid "plugins.themes.ayarrasuli.nav.user"
+msgstr "Navigasi pengguna"
+
+msgid "plugins.themes.ayarrasuli.hero.defaultTagline"
+msgstr "Jurnal Kajian Tarbiyah Islamiyah"
+
+msgid "plugins.themes.ayarrasuli.hero.defaultPrimaryCta"
+msgstr "Kirim Naskah"
+
+msgid "plugins.themes.ayarrasuli.hero.defaultSecondaryCta"
+msgstr "Edisi Terkini"
+
+msgid "plugins.themes.ayarrasuli.install.label"
+msgstr "Pasang Aplikasi"
+
+msgid "plugins.themes.ayarrasuli.install.labelShort"
+msgstr "Pasang"
+
+msgid "plugins.themes.ayarrasuli.install.installed"
+msgstr "Aplikasi terpasang"
+
+msgid "plugins.themes.ayarrasuli.install.unavailable"
+msgstr "Pemasangan tidak tersedia"
+
+msgid "plugins.themes.ayarrasuli.install.dismiss"
+msgstr "Tutup pesan pemasangan"
+
+msgid "plugins.themes.ayarrasuli.colorMode.light"
+msgstr "Mode terang"
+
+msgid "plugins.themes.ayarrasuli.colorMode.dark"
+msgstr "Mode gelap"
+
+msgid "plugins.themes.ayarrasuli.section.currentIssue"
+msgstr "Edisi Terkini"
+
+msgid "plugins.themes.ayarrasuli.section.latestArticles"
+msgstr "Artikel Terbaru"
+
+msgid "plugins.themes.ayarrasuli.section.announcements"
+msgstr "Pengumuman"
+
+msgid "plugins.themes.ayarrasuli.section.about"
+msgstr "Tentang Jurnal"
+
+msgid "plugins.themes.ayarrasuli.empty.articles"
+msgstr "Belum ada artikel yang diterbitkan."
+
+msgid "plugins.themes.ayarrasuli.empty.issue"
+msgstr "Belum ada edisi yang tersedia."
+
+msgid "plugins.themes.ayarrasuli.footer.quickLinks"
+msgstr "Tautan Cepat"
+
+msgid "plugins.themes.ayarrasuli.footer.contact"
+msgstr "Kontak"
+
+msgid "plugins.themes.ayarrasuli.footer.copyright"
+msgstr "Seluruh hak cipta dilindungi."
+
+msgid "plugins.themes.ayarrasuli.colorMode.toggle"
+msgstr "Ubah mode warna"
+
+msgid "plugins.themes.ayarrasuli.hero.ariaLabel"
+msgstr "Pengantar jurnal"
+
+msgid "plugins.themes.ayarrasuli.hero.journalIdentity"
+msgstr "Identitas Jurnal"
+
+msgid "plugins.themes.ayarrasuli.section.currentIssueEyebrow"
+msgstr "Publikasi Terbaru"
+
+msgid "plugins.themes.ayarrasuli.section.announcementsEyebrow"
+msgstr "Pembaruan"
+
+msgid "plugins.themes.ayarrasuli.label.issn"
+msgstr "ISSN"
+
+msgid "plugins.themes.ayarrasuli.section.archiveEyebrow"
+msgstr "Arsip Terbitan"
+
+msgid "plugins.themes.ayarrasuli.section.searchEyebrow"
+msgstr "Temukan Artikel"
+
+msgid "plugins.themes.ayarrasuli.section.accountEyebrow"
+msgstr "Akun Pengguna"
+
+msgid "plugins.themes.ayarrasuli.section.submissionsEyebrow"
+msgstr "Panduan Penulis"
+
+msgid "plugins.themes.ayarrasuli.option.heroBadgeLabel.label"
+msgstr "Label badge hero"
+
+msgid "plugins.themes.ayarrasuli.option.heroBadgeLabel.description"
+msgstr "Teks singkat di badge atas hero. Kosongkan untuk memakai default locale."
+
+msgid "plugins.themes.ayarrasuli.option.heroArabicTitle.label"
+msgstr "Judul Arab hero"
+
+msgid "plugins.themes.ayarrasuli.option.heroArabicTitle.description"
+msgstr "Aksen Arab opsional di samping judul hero. Kosongkan untuk menyembunyikan."
+
+msgid "plugins.themes.ayarrasuli.option.showHeroSearch.label"
+msgstr "Pencarian hero"
+
+msgid "plugins.themes.ayarrasuli.option.showHeroSearch.option"
+msgstr "Tampilkan form pencarian di hero"
+
+msgid "plugins.themes.ayarrasuli.option.showHeroMetrics.label"
+msgstr "Metrik hero"
+
+msgid "plugins.themes.ayarrasuli.option.showHeroMetrics.option"
+msgstr "Tampilkan strip metrik di hero"
+
+msgid "plugins.themes.ayarrasuli.option.heroDoiPrefix.label"
+msgstr "Prefiks DOI"
+
+msgid "plugins.themes.ayarrasuli.option.heroDoiPrefix.description"
+msgstr "Contoh: 10.12345. Kosongkan untuk menyembunyikan."
+
+msgid "plugins.themes.ayarrasuli.option.heroIndexing.label"
+msgstr "Teks indeksasi"
+
+msgid "plugins.themes.ayarrasuli.option.heroIndexing.description"
+msgstr "Contoh: SINTA, Garuda, Google Scholar."
+
+msgid "plugins.themes.ayarrasuli.option.heroReviewTime.label"
+msgstr "Waktu review"
+
+msgid "plugins.themes.ayarrasuli.option.heroReviewTime.description"
+msgstr "Contoh: 4-6 Minggu / Double Blind."
+
+msgid "plugins.themes.ayarrasuli.hero.defaultBadge"
+msgstr "DITINJAU SEJAWAT • AKSES TERBUKA • TARBIYAH ISLAMIYAH"
+
+msgid "plugins.themes.ayarrasuli.hero.searchPlaceholder"
+msgstr "Cari artikel, penulis, kata kunci, atau DOI..."
+
+msgid "plugins.themes.ayarrasuli.hero.searchButton"
+msgstr "Cari"
+
+msgid "plugins.themes.ayarrasuli.hero.latestIssue"
+msgstr "Edisi Terkini"
+
+msgid "plugins.themes.ayarrasuli.hero.readCurrentIssue"
+msgstr "Baca Edisi Terkini"
+
+msgid "plugins.themes.ayarrasuli.hero.metricDoi"
+msgstr "Prefiks DOI"
+
+msgid "plugins.themes.ayarrasuli.hero.metricIndexing"
+msgstr "Indeksasi"
+
+msgid "plugins.themes.ayarrasuli.hero.metricReview"
+msgstr "Waktu Review"
+
+msgid "plugins.themes.ayarrasuli.hero.metricIssnOnline"
+msgstr "e-ISSN"
+
+msgid "plugins.themes.ayarrasuli.hero.metricIssnPrint"
+msgstr "p-ISSN"
+
+msgid "plugins.themes.ayarrasuli.option.brandArabicAccent.label"
+msgstr "Aksen Arab pada merek"
+
+msgid "plugins.themes.ayarrasuli.option.brandArabicAccent.description"
+msgstr "Teks Arab opsional di samping nama jurnal pada navbar. Kosongkan untuk menyembunyikan."
+
+msgid "plugins.themes.ayarrasuli.article.backToIssue"
+msgstr "Kembali ke Terbitan"
+
+msgid "plugins.themes.ayarrasuli.article.openAccess"
+msgstr "Akses Terbuka"
+
+msgid "plugins.themes.ayarrasuli.article.pages"
+msgstr "Halaman"
+
+msgid "plugins.themes.ayarrasuli.article.published"
+msgstr "Diterbitkan"
+
+msgid "plugins.themes.ayarrasuli.article.received"
+msgstr "Diterima"
+
+msgid "plugins.themes.ayarrasuli.article.accepted"
+msgstr "Disetujui"
+
+msgid "plugins.themes.ayarrasuli.article.abstract"
+msgstr "Abstrak"
+
+msgid "plugins.themes.ayarrasuli.article.keywords"
+msgstr "Kata Kunci"
+
+msgid "plugins.themes.ayarrasuli.article.references"
+msgstr "Referensi"
+
+msgid "plugins.themes.ayarrasuli.article.fullText"
+msgstr "Teks Lengkap Artikel"
+
+msgid "plugins.themes.ayarrasuli.article.download"
+msgstr "Unduh"
+
+msgid "plugins.themes.ayarrasuli.article.cite"
+msgstr "Sitasi Artikel Ini"
+
+msgid "plugins.themes.ayarrasuli.article.copyCitation"
+msgstr "Salin Sitasi"
+
+msgid "plugins.themes.ayarrasuli.article.copied"
+msgstr "Tersalin"
+
+msgid "plugins.themes.ayarrasuli.article.howToCite"
+msgstr "Cara Mengutip"
+
+msgid "plugins.themes.ayarrasuli.article.metadata"
+msgstr "Informasi Artikel"
+
+msgid "plugins.themes.ayarrasuli.article.details"
+msgstr "Detail"
+
+msgid "plugins.themes.ayarrasuli.article.authorAffiliation"
+msgstr "Afiliasi Penulis"

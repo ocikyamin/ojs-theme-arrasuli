@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192" role="img" aria-label="AR-RASULI">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D4AF37"/>
+      <stop offset="50%" stop-color="#F3E5AB"/>
+      <stop offset="100%" stop-color="#AA820A"/>
+    </linearGradient>
+  </defs>
+  <rect width="192" height="192" rx="36" fill="#3D0A14"/>
+  <rect x="14" y="14" width="164" height="164" rx="28" fill="none" stroke="url(#g)" stroke-width="3"/>
+  <g fill="none" stroke="url(#g)" stroke-width="2.5" transform="translate(96 96)">
+    <polygon points="0,-34 9,-9 34,0 9,9 0,34 -9,9 -34,0 -9,-9"/>
+    <polygon points="0,-24 24,0 0,24 -24,0" transform="rotate(45)"/>
+    <circle r="7" fill="#D4AF37" stroke="none"/>
+  </g>
+  <text x="96" y="154" text-anchor="middle" font-family="Georgia,serif" font-size="20" font-weight="700" fill="#F3E5AB">AR-RASULI</text>
+</svg>
