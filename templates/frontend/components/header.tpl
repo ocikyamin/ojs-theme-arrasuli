@@ -64,12 +64,7 @@
 					<button type="button" data-color-mode-toggle class="inline-flex items-center justify-center w-10 h-10 rounded hover:bg-white/5 focus:outline-none focus:ring-2 focus:ring-gold-500" aria-label="{translate key="plugins.themes.ayarrasuli.colorMode.toggle"}" aria-pressed="false">
 						<i class="bx bx-moon text-lg" aria-hidden="true"></i>
 					</button>
-					{if $isUserLoggedIn}
-						<a class="inline-flex items-center gap-1.5 px-2 py-1 rounded hover:bg-white/5 focus:outline-none focus:ring-2 focus:ring-gold-500" href="{url page="submissions"}">
-							<i class="bx bx-user-circle" aria-hidden="true"></i>
-							<span class="hidden sm:inline">{translate key="navigation.dashboard"}</span>
-						</a>
-					{else}
+					{if !$isUserLoggedIn}
 						<a class="inline-flex items-center gap-1.5 px-2 py-1 rounded hover:bg-white/5 focus:outline-none focus:ring-2 focus:ring-gold-500" href="{url page="login"}">
 							<i class="bx bx-log-in" aria-hidden="true"></i>
 							<span class="hidden sm:inline">{translate key="user.login"}</span>
@@ -137,7 +132,7 @@
 								{$primaryMenu}
 							</div>
 							<div class="mt-3 pt-3 border-t border-gold-500/15 lg:mt-0 lg:pt-0 lg:border-t-0 flex flex-col lg:flex-row lg:items-center gap-3 lg:gap-2 xl:gap-3 shrink-0 lg:pl-2 xl:pl-4 lg:border-l lg:border-gold-500/20">
-								<div class="pkp_navigation_user_wrapper" id="navigationUserWrapper">
+								<div class="pkp_navigation_user_wrapper relative" id="navigationUserWrapper">
 									{load_menu name="user" id="navigationUser" ulClass="pkp_navigation_user flex flex-col lg:flex-row lg:items-center gap-1 lg:gap-2" liClass="profile"}
 								</div>
 								{if $currentContext && $requestedPage !== 'search'}

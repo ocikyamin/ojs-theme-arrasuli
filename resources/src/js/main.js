@@ -179,6 +179,50 @@ function initMobileNav() {
   });
 }
 
+function initUserDropdown() {
+  const menu = document.getElementById('navigationUser');
+  if (!menu) return;
+  const items = Array.from(menu.querySelectorAll(':scope > li')).filter((li) => li.querySelector(':scope > ul'));
+  if (!items.length) return;
+
+  const closeAll = (except) => {
+    items.forEach((li) => {
+      if (except && li === except) return;
+      const trigger = li.querySelector(':scope > a');
+      li.classList.remove('is-open');
+      if (trigger) trigger.setAttribute('aria-expanded', 'false');
+    });
+  };
+
+  items.forEach((li) => {
+    const trigger = li.querySelector(':scope > a');
+    const submenu = li.querySelector(':scope > ul');
+    if (!trigger || !submenu) return;
+    li.classList.add('has-submenu');
+    trigger.setAttribute('aria-haspopup', 'true');
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const opening = !li.classList.contains('is-open');
+      closeAll(li);
+      li.classList.toggle('is-open', opening);
+      trigger.setAttribute('aria-expanded', opening ? 'true' : 'false');
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!menu.contains(e.target)) closeAll();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeAll();
+  });
+  menu.addEventListener('click', (e) => {
+    const link = e.target.closest('li > ul a');
+    if (link) closeAll();
+  });
+}
+
 function initInstallPrompt() {
   const roots = Array.from(document.querySelectorAll('#ay-install-root, .ay-install-root-host, [data-ay-install-root]'));
   if (!roots.length || !config.enablePwa || !config.showInstallButton) return;
@@ -260,6 +304,7 @@ function initServiceWorker() {
 
 initColorMode();
 initMobileNav();
+initUserDropdown();
 initArticlePage();
 initInstallPrompt();
 initServiceWorker();
