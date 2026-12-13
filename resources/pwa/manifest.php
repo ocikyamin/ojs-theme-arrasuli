@@ -3,6 +3,13 @@ $start = isset($_GET['start']) ? (string) $_GET['start'] : (isset($_GET['base'])
 $scope = isset($_GET['scope']) ? (string) $_GET['scope'] : $start;
 if ($start === '') { $start = '/'; }
 if ($scope === '') { $scope = $start; }
+$startParts = @parse_url($start);
+if (is_array($startParts) && isset($startParts['path'])) { $start = $startParts['path']; }
+$scopeParts = @parse_url($scope);
+if (is_array($scopeParts) && isset($scopeParts['path'])) { $scope = $scopeParts['path']; }
+$start = '/' . ltrim($start, '/');
+$scope = '/' . trim($scope, '/') . '/';
+if ($scope === '//') { $scope = '/'; }
 $name = isset($_GET['name']) ? trim((string) $_GET['name']) : 'AR-RASULI';
 $short = isset($_GET['short']) ? trim((string) $_GET['short']) : 'AR-RASULI';
 if ($name === '') $name = 'AR-RASULI';

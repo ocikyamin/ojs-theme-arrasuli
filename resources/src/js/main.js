@@ -84,29 +84,72 @@ function initArticlePage() {
     });
   }
 
-  const open = document.querySelector('[data-ay-cite-open]');
-  const modal = document.getElementById('ay-cite-modal');
-  const close = document.querySelector('[data-ay-cite-close]');
-  const copy = document.querySelector('[data-ay-cite-copy]');
-  const text = document.getElementById('ay-cite-modal-text');
-  if (open && modal && text) {
-    const show = () => { text.textContent = open.getAttribute('data-citation') || ''; modal.classList.remove('hidden'); modal.classList.add('flex'); };
+  // Abstract toggle (article list cards)
+  document.querySelectorAll('[data-abstract-target]').forEach((btn) => {
+    const targetId = btn.getAttribute('data-abstract-target');
+    const panel = targetId ? document.getElementById(targetId) : null;
+    if (!panel) return;
+    btn.addEventListener('click', () => {
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      panel.hidden = expanded;
+    });
+  });
+
+  // Citation modal (detail page + list cards)
+  const citeButtons = Array.from(document.querySelectorAll('[data-ay-cite-open]'));
+  let modal = document.getElementById('ay-cite-modal');
+  let close = document.querySelector('[data-ay-cite-close]');
+  let copy = document.querySelector('[data-ay-cite-copy]');
+  let text = document.getElementById('ay-cite-modal-text');
+  if (citeButtons.length && !modal) {
+    modal = document.createElement('div');
+    modal.id = 'ay-cite-modal';
+    modal.className = 'fixed inset-0 z-50 hidden items-center justify-center bg-maroon-950/70 p-4';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.innerHTML = '<div class="bg-surface-white dark:bg-maroon-900 border border-gold-500/30 rounded-md max-w-lg w-full p-5 shadow-2xl"><div class="flex items-center justify-between gap-4 mb-4"><h3 class="font-display text-lg font-bold text-maroon-900 dark:text-gold-300">Citation</h3><button type="button" data-ay-cite-close class="inline-flex items-center justify-center w-10 h-10 rounded hover:bg-ivory-50 dark:hover:bg-maroon-800 text-ink-600 dark:text-gold-300" aria-label="Close"><i class="bx bx-x text-2xl" aria-hidden="true"></i></button></div><p id="ay-cite-modal-text" class="text-sm text-ink-900 dark:text-ivory-50 bg-ivory-50 dark:bg-maroon-950/40 p-4 rounded border border-border-subtle dark:border-gold-500/15 select-all break-words"></p><div class="mt-4 flex justify-end"><button type="button" data-ay-cite-copy class="btn-glossy-gold inline-flex items-center gap-2 px-4 py-2.5 rounded font-semibold min-h-[44px]" data-copy-label="Copy" data-copied-label="Copied"><i class="bx bx-copy" aria-hidden="true"></i><span>Copy</span></button></div></div>';
+    document.body.appendChild(modal);
+    close = modal.querySelector('[data-ay-cite-close]');
+    copy = modal.querySelector('[data-ay-cite-copy]');
+    text = modal.querySelector('#ay-cite-modal-text');
+    const title = modal.querySelector('h3');
+    const first = citeButtons[0];
+    if (title && first.dataset.citeTitleLabel) title.textContent = first.dataset.citeTitleLabel;
+    if (copy && first.dataset.copyLabel) { copy.setAttribute('data-copy-label', first.dataset.copyLabel); copy.querySelector('span').textContent = first.dataset.copyLabel; }
+    if (copy && first.dataset.copiedLabel) copy.setAttribute('data-copied-label', first.dataset.copiedLabel);
+  }
+  if (citeButtons.length && modal && text) {
+    const show = (value) => { text.textContent = value || ''; modal.classList.remove('hidden'); modal.classList.add('flex'); };
     const hide = () => { modal.classList.add('hidden'); modal.classList.remove('flex'); };
-    open.addEventListener('click', show);
+    citeButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (copy) {
+          if (btn.dataset.copyLabel) { copy.setAttribute('data-copy-label', btn.dataset.copyLabel); const s = copy.querySelector('span'); if (s) s.textContent = btn.dataset.copyLabel; }
+          if (btn.dataset.copiedLabel) copy.setAttribute('data-copied-label', btn.dataset.copiedLabel);
+        }
+        const title = modal.querySelector('h3');
+        if (title && btn.dataset.citeTitleLabel) title.textContent = btn.dataset.citeTitleLabel;
+        show(btn.getAttribute('data-citation') || '');
+      });
+    });
     if (close) close.addEventListener('click', hide);
     modal.addEventListener('click', (e) => { if (e.target === modal) hide(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.classList.contains('hidden')) hide(); });
-    if (copy) copy.addEventListener('click', async () => {
-      const value = text.textContent || '';
-      try { await navigator.clipboard.writeText(value); } catch (e) {
-        const ta = document.createElement('textarea'); ta.value = value; ta.style.position = 'fixed'; ta.style.opacity = '0';
-        document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e2) {} document.body.removeChild(ta);
-      }
-      const label = copy.querySelector('span');
-      const copied = copy.getAttribute('data-copied-label') || '';
-      const normal = copy.getAttribute('data-copy-label') || '';
-      if (label && copied) { label.textContent = copied; setTimeout(() => { label.textContent = normal; }, 1500); }
-    });
+    if (copy && !copy.dataset.ayBound) {
+      copy.dataset.ayBound = '1';
+      copy.addEventListener('click', async () => {
+        const value = text.textContent || '';
+        try { await navigator.clipboard.writeText(value); } catch (e) {
+          const ta = document.createElement('textarea'); ta.value = value; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e2) {} document.body.removeChild(ta);
+        }
+        const label = copy.querySelector('span');
+        const copied = copy.getAttribute('data-copied-label') || '';
+        const normal = copy.getAttribute('data-copy-label') || '';
+        if (label && copied) { label.textContent = copied; setTimeout(() => { label.textContent = normal; }, 1500); }
+      });
+    }
   }
 }
 

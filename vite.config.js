@@ -11,6 +11,7 @@ export default defineConfig({
     emptyOutDir: true,
     manifest: false,
     sourcemap: false,
+    cssCodeSplit: false,
     rollupOptions: {
       input: resolve(__dirname, 'resources/src/js/main.js'),
       output: {

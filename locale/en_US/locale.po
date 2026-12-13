@@ -340,3 +340,9 @@ msgstr "Details"
 
 msgid "plugins.themes.ayarrasuli.article.authorAffiliation"
 msgstr "Author Affiliation"
+
+msgid "plugins.themes.ayarrasuli.article.correspondingAuthor"
+msgstr "Corresponding author"
+
+msgid "plugins.themes.ayarrasuli.article.fullTextPreview"
+msgstr "Full-Text Article Preview"

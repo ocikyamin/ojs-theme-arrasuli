@@ -117,9 +117,10 @@
 {assign var=ayEnablePwa value=$activeTheme->getOption('enablePwa')}
 {assign var=ayShowInstall value=$activeTheme->getOption('showInstallButton')}
 {capture assign="ayHomeUrl"}{url page="index" router=PKP\core\PKPApplication::ROUTE_PAGE}{/capture}
+{capture assign="ayPwaScope"}{if $currentContext}{$baseUrl}/index.php/{$currentContext->getPath()}/{else}{$baseUrl}/{/if}{/capture}
 {capture assign="ayPwaName"}{if $currentContext}{$currentContext->getLocalizedName()}{else}{$displayPageHeaderTitle|default:$siteTitle|default:$applicationName}{/if}{/capture}
-{capture assign="ayManifestUrl"}{$baseUrl}/plugins/themes/ayarrasuli/resources/pwa/manifest.php?start={$ayHomeUrl|escape:"url"}&scope={$ayHomeUrl|escape:"url"}&name={$ayPwaName|escape:"url"}&short={$ayPwaName|truncate:24:""|escape:"url"}{/capture}
-{capture assign="aySwUrl"}{$baseUrl}/plugins/themes/ayarrasuli/resources/pwa/sw.php?scope={$ayHomeUrl|escape:"url"}{/capture}
+{capture assign="ayManifestUrl"}{$baseUrl}/plugins/themes/ayarrasuli/resources/pwa/manifest.php?start={$ayHomeUrl|escape:"url"}&scope={$ayPwaScope|escape:"url"}&name={$ayPwaName|escape:"url"}&short={$ayPwaName|truncate:24:""|escape:"url"}{/capture}
+{capture assign="aySwUrl"}{$baseUrl}/plugins/themes/ayarrasuli/resources/pwa/sw.php?scope={$ayPwaScope|escape:"url"}{/capture}
 <script type="application/json" id="ayarrasuli-config">
 {
 	"baseUrl": {$baseUrl|json_encode},
@@ -128,11 +129,33 @@
 	"showInstallButton": {if $ayShowInstall}true{else}false{/if},
 	"swUrl": {$aySwUrl|json_encode},
 	"manifestUrl": {$ayManifestUrl|json_encode},
-	"pwaScope": {$ayHomeUrl|json_encode}
+	"pwaScope": {$ayPwaScope|json_encode}
 }
 </script>
 
 {load_script context="frontend"}
+
+{* Global cite modal for article cards (hidden until used) *}
+{if !isset($ayIsArticle) || !$ayIsArticle}
+<div id="ay-cite-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-maroon-950/70 p-4" role="dialog" aria-modal="true" aria-labelledby="ay-cite-modal-title">
+	<div class="bg-surface-white dark:bg-maroon-900 border border-gold-500/30 rounded-md max-w-lg w-full p-5 shadow-2xl">
+		<div class="flex items-center justify-between gap-4 mb-4">
+			<h3 id="ay-cite-modal-title" class="font-display text-lg font-bold text-maroon-900 dark:text-gold-300">{translate key="plugins.themes.ayarrasuli.article.cite"}</h3>
+			<button type="button" data-ay-cite-close class="inline-flex items-center justify-center w-10 h-10 rounded hover:bg-ivory-50 dark:hover:bg-maroon-800 text-ink-600 dark:text-gold-300" aria-label="{translate key="common.close"}">
+				<i class="bx bx-x text-2xl" aria-hidden="true"></i>
+			</button>
+		</div>
+		<p id="ay-cite-modal-text" class="text-sm text-ink-900 dark:text-ivory-50 bg-ivory-50 dark:bg-maroon-950/40 p-4 rounded border border-border-subtle dark:border-gold-500/15 select-all break-words"></p>
+		<div class="mt-4 flex justify-end">
+			<button type="button" data-ay-cite-copy class="btn-glossy-gold inline-flex items-center gap-2 px-4 py-2.5 rounded font-semibold min-h-[44px]" data-copy-label="{translate key="plugins.themes.ayarrasuli.article.copyCitation"|escape}" data-copied-label="{translate key="plugins.themes.ayarrasuli.article.copied"|escape}">
+				<i class="bx bx-copy" aria-hidden="true"></i>
+				<span>{translate key="plugins.themes.ayarrasuli.article.copyCitation"}</span>
+			</button>
+		</div>
+	</div>
+</div>
+{/if}
+
 {call_hook name="Templates::Common::Footer::PageFooter"}
 </body>
 </html>

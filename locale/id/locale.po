@@ -340,3 +340,9 @@ msgstr "Detail"
 
 msgid "plugins.themes.ayarrasuli.article.authorAffiliation"
 msgstr "Afiliasi Penulis"
+
+msgid "plugins.themes.ayarrasuli.article.correspondingAuthor"
+msgstr "Penulis koresponden"
+
+msgid "plugins.themes.ayarrasuli.article.fullTextPreview"
+msgstr "Pratinjau Teks Lengkap Artikel"

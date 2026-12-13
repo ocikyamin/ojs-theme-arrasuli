@@ -70,6 +70,9 @@
 						<div class="min-w-0">
 							<p class="font-headline text-sm sm:text-base text-gold-300 font-semibold break-words">
 								{$author->getFullName()|escape}
+								{if $publication->getData('primaryContactId') == $author->getId()}
+									<span class="text-gold-400" aria-label="{translate key="plugins.themes.ayarrasuli.article.correspondingAuthor"}" title="{translate key="plugins.themes.ayarrasuli.article.correspondingAuthor"}">*</span>
+								{/if}
 								{if $author->getData('orcid')}
 									<a class="inline-flex align-middle ml-1 text-gold-400 hover:text-gold-300" href="{$author->getData('orcid')|escape}" target="_blank" rel="noopener" aria-label="ORCID">
 										{if $author->hasVerifiedOrcid()}{$orcidIcon}{else}{$orcidUnauthenticatedIcon}{/if}
@@ -89,8 +92,23 @@
 									{/foreach}
 								{/strip}{/capture}
 							{/if}
+							{if !$authorAffiliation}
+								{assign var="authorAffiliation" value=$author->getLocalizedData('affiliation')}
+							{/if}
+							{if !$authorAffiliation}
+								{assign var="affRaw" value=$author->getData('affiliation')}
+								{if is_array($affRaw)}
+									{if isset($affRaw[$currentLocale])}
+										{assign var="authorAffiliation" value=$affRaw[$currentLocale]}
+									{elseif isset($affRaw[$primaryLocale])}
+										{assign var="authorAffiliation" value=$affRaw[$primaryLocale]}
+									{/if}
+								{elseif $affRaw}
+									{assign var="authorAffiliation" value=$affRaw}
+								{/if}
+							{/if}
 							{if $authorAffiliation}
-								<p class="text-sm text-ivory-50/80 break-words">{$authorAffiliation}</p>
+								<p class="text-sm text-ivory-50/80 break-words">{$authorAffiliation|escape}</p>
 							{/if}
 						</div>
 					</div>

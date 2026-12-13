@@ -60,22 +60,26 @@
 					{/if}
 
 					{assign var=ayKeywords value=array()}
-					{if isset($keywords) && is_array($keywords)}
-						{if isset($keywords[$currentLocale]) && is_array($keywords[$currentLocale])}
-							{assign var=ayKeywords value=$keywords[$currentLocale]}
-						{elseif isset($keywords[$primaryLocale]) && is_array($keywords[$primaryLocale])}
-							{assign var=ayKeywords value=$keywords[$primaryLocale]}
+					{assign var=ayKwSource value=$keywords|default:array()}
+					{if empty($ayKwSource)}
+						{assign var=ayKwSource value=$publication->getData('keywords')}
+					{/if}
+					{if is_array($ayKwSource)}
+						{if isset($ayKwSource[$currentLocale]) && is_array($ayKwSource[$currentLocale])}
+							{assign var=ayKeywords value=$ayKwSource[$currentLocale]}
+						{elseif isset($ayKwSource[$primaryLocale]) && is_array($ayKwSource[$primaryLocale])}
+							{assign var=ayKeywords value=$ayKwSource[$primaryLocale]}
 						{else}
 							{assign var=ayHasLocaleMap value=false}
-							{foreach from=$keywords key=kwLocale item=kwList}
+							{foreach from=$ayKwSource key=kwLocale item=kwList}
 								{if is_array($kwList)}{assign var=ayHasLocaleMap value=true}{/if}
 							{/foreach}
 							{if $ayHasLocaleMap}
-								{foreach from=$keywords key=kwLocale item=kwList}
+								{foreach from=$ayKwSource key=kwLocale item=kwList}
 									{if empty($ayKeywords) && is_array($kwList)}{assign var=ayKeywords value=$kwList}{/if}
 								{/foreach}
 							{else}
-								{assign var=ayKeywords value=$keywords}
+								{assign var=ayKeywords value=$ayKwSource}
 							{/if}
 						{/if}
 					{/if}
@@ -97,6 +101,38 @@
 			{/if}
 
 			{call_hook name="Templates::Article::Main"}
+
+			{if $primaryGalleys}
+				{assign var=ayPreviewGalley value=$primaryGalleys[0]}
+				{capture assign="ayPreviewDownloadUrl"}{url page="article" op="download" path=$article->getBestId()|to_array:$ayPreviewGalley->getBestGalleyId()}{/capture}
+				{capture assign="ayPreviewViewUrl"}{url page="article" op="view" path=$article->getBestId()|to_array:$ayPreviewGalley->getBestGalleyId()}{/capture}
+				{assign var="ayPreviewIsPdf" value=false}
+				{if $ayPreviewGalley->getFileType() == 'application/pdf' || $ayPreviewGalley->getGalleyLabel()|lower == 'pdf'}
+					{assign var="ayPreviewIsPdf" value=true}
+				{/if}
+				<section class="item fulltext-preview bg-surface-white dark:bg-maroon-900/20 border border-border-subtle dark:border-gold-500/15 rounded-md p-5 sm:p-6 shadow-card-royal flex flex-col gap-4">
+					<div class="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle dark:border-gold-500/15 pb-3">
+						<h2 class="font-display text-xl sm:text-2xl font-bold text-maroon-900 dark:text-gold-300">{translate key="plugins.themes.ayarrasuli.article.fullTextPreview"}</h2>
+						<span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ivory-50 dark:bg-maroon-950/40 border border-border-subtle dark:border-gold-500/15 text-xs font-semibold text-maroon-700 dark:text-gold-300">
+							<i class="bx {if $ayPreviewIsPdf}bxs-file-pdf{else}bx-file{/if}" aria-hidden="true"></i>
+							<span>{$ayPreviewGalley->getGalleyLabel()|escape}</span>
+						</span>
+					</div>
+					<div class="rounded-md border border-border-subtle dark:border-gold-500/15 bg-ivory-50 dark:bg-maroon-950/30 overflow-hidden">
+						<iframe
+							src="{if $ayPreviewIsPdf}{$baseUrl}/plugins/generic/pdfJsViewer/pdf.js/web/viewer.html?file={$ayPreviewDownloadUrl|escape:"url"}{else}{$ayPreviewViewUrl}{/if}"
+							title="{translate key="plugins.themes.ayarrasuli.article.fullTextPreview"}"
+							class="w-full bg-white dark:bg-maroon-950"
+							style="height:75vh; min-height:560px;"
+							loading="lazy"
+							allowfullscreen>
+						</iframe>
+					</div>
+					<div class="flex flex-wrap items-center gap-3">
+						{include file="frontend/objects/galley_link.tpl" parent=$article publication=$publication galley=$ayPreviewGalley purchaseFee=$currentJournal->getData('purchaseArticleFee') purchaseCurrency=$currentJournal->getData('currency')}
+					</div>
+				</section>
+			{/if}
 
 			{if $parsedCitations || $publication->getData('citationsRaw')}
 				<section class="item references bg-surface-white dark:bg-maroon-900/20 border border-border-subtle dark:border-gold-500/15 rounded-md p-5 sm:p-6 shadow-card-royal">
@@ -143,19 +179,36 @@
 								</ul>
 							</div>
 						{/if}
-						{capture assign="ayCitationText"}{strip}
+						{assign var="ayPubYear" value=""}
+						{if $publication->getData('datePublished')}
+							{assign var="ayPubYear" value=$publication->getData('datePublished')|substr:0:4}
+						{elseif $issue && $issue->getData('year')}
+							{assign var="ayPubYear" value=$issue->getData('year')}
+						{/if}
+						{capture assign="ayCitationPlain"}{strip}
 							{if $publication->getData('authors')}
 								{foreach from=$publication->getData('authors') item=author name=ayCiteAuthors}
 									{$author->getFullName(false, true)|escape}{if !$smarty.foreach.ayCiteAuthors.last}, {/if}
 								{/foreach}
 							{/if}
-							{if $publication->getData('datePublished')} ({$publication->getData('datePublished')|date_format:"%Y"}).{elseif $issue && $issue->getData('year')} ({$issue->getData('year')|escape}).{/if}
+							{if $ayPubYear} ({$ayPubYear|escape}).{/if}
+							{' '}{$publication->getLocalizedTitle(null, 'text')|strip_unsafe_html}.
+							{if $currentJournal} {$currentJournal->getLocalizedName()|escape}{/if}{if $issue}, {$issue->getIssueIdentification()|strip_tags|escape}{/if}{if $publication->getData('pages')}, {$publication->getData('pages')|escape}{/if}.
+							{if $doiObject} {$doiObject->getData('resolvingUrl')|escape}{/if}
+						{/strip}{/capture}
+						{capture assign="ayCitationHtml"}{strip}
+							{if $publication->getData('authors')}
+								{foreach from=$publication->getData('authors') item=author name=ayCiteAuthors}
+									{$author->getFullName(false, true)|escape}{if !$smarty.foreach.ayCiteAuthors.last}, {/if}
+								{/foreach}
+							{/if}
+							{if $ayPubYear} ({$ayPubYear|escape}).{/if}
 							{' '}{$publication->getLocalizedTitle(null, 'text')|strip_unsafe_html}.
 							{if $currentJournal} <em>{$currentJournal->getLocalizedName()|escape}</em>{/if}{if $issue}, {$issue->getIssueIdentification()|strip_tags|escape}{/if}{if $publication->getData('pages')}, {$publication->getData('pages')|escape}{/if}.
 							{if $doiObject} {$doiObject->getData('resolvingUrl')|escape}{/if}
 						{/strip}{/capture}
-						{if $ayCitationText|trim}
-						<button type="button" data-ay-cite-open class="mt-4 w-full flex items-center justify-between px-4 py-3 rounded bg-maroon-950/60 border border-gold-500/25 text-ivory-50 hover:border-gold-400 hover:bg-maroon-800 transition-colors min-h-[44px]" data-citation="{$ayCitationText|escape:'html'}">
+						{if $ayCitationPlain|trim}
+						<button type="button" data-ay-cite-open class="mt-4 w-full flex items-center justify-between px-4 py-3 rounded bg-maroon-950/60 border border-gold-500/25 text-ivory-50 hover:border-gold-400 hover:bg-maroon-800 transition-colors min-h-[44px]" data-citation="{$ayCitationPlain|escape:'html'}" data-cite-title-label="{translate key="plugins.themes.ayarrasuli.article.cite"|escape}" data-copy-label="{translate key="plugins.themes.ayarrasuli.article.copyCitation"|escape}" data-copied-label="{translate key="plugins.themes.ayarrasuli.article.copied"|escape}">
 							<span class="inline-flex items-center gap-2">
 								<i class="bx bx-quote-alt-right text-gold-400 text-lg" aria-hidden="true"></i>
 								<span class="font-headline text-sm font-semibold">{translate key="plugins.themes.ayarrasuli.article.cite"}</span>
@@ -197,11 +250,11 @@
 					</dl>
 				</section>
 
-				{if (isset($ayCitationText) && $ayCitationText|trim) || $licenseTerms || $licenseUrl}
+				{if (isset($ayCitationPlain) && $ayCitationPlain|trim) || $licenseTerms || $licenseUrl}
 					<section class="item copyright bg-surface-white dark:bg-maroon-900/20 border border-border-subtle dark:border-gold-500/15 rounded-md p-5 shadow-card-royal">
 						<h2 class="font-display text-lg font-bold text-maroon-900 dark:text-gold-300 mb-3">{translate key="plugins.themes.ayarrasuli.article.howToCite"}</h2>
-						{if isset($ayCitationText) && $ayCitationText|trim}
-							<p class="text-sm text-ink-700 dark:text-ivory-50/85 bg-ivory-50 dark:bg-maroon-950/40 p-3 rounded border border-border-subtle dark:border-gold-500/10 select-all break-words">{$ayCitationText|escape}</p>
+						{if isset($ayCitationHtml) && $ayCitationHtml|trim}
+							<p class="text-sm text-ink-700 dark:text-ivory-50/85 bg-ivory-50 dark:bg-maroon-950/40 p-3 rounded border border-border-subtle dark:border-gold-500/10 select-all break-words">{$ayCitationHtml}</p>
 						{/if}
 						{if $licenseUrl || $licenseTerms}
 						<div class="mt-4 pt-4 border-t border-border-subtle dark:border-gold-500/15">
