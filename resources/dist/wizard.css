@@ -928,3 +928,16 @@ body.pkp_page_submission .pkpFormPage__footer .pkpButton:disabled {
     transform: none;
   }
 }
+
+body.pkp_page_submission .ay-form-error-notice {
+  width: 100%;
+  margin: 0 0 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid #fecaca;
+  background: #fff1f2;
+  padding: 0.625rem 0.75rem;
+  color: #b91c1c;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.45;
+}

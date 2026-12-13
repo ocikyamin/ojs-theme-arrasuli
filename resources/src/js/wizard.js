@@ -2,15 +2,46 @@ function initWizardErrorFocus() {
   if (!document.body || !document.body.classList.contains('pkp_page_submission')) return;
 
   let scheduled = false;
+  const getDialog = () =>
+    document.querySelector('.DialogContent[role="dialog"][data-state="open"]') ||
+    document.querySelector('.DialogContent[role="dialog"]');
+
+  const getMessage = () => {
+    const lang = (document.documentElement.lang || '').toLowerCase();
+    if (lang.startsWith('id')) return 'Periksa kembali field bertanda merah sebelum melanjutkan.';
+    return 'Please fix the highlighted fields before continuing.';
+  };
+
+  const syncErrorNotice = () => {
+    const dialog = getDialog();
+    const root = dialog || document;
+    const hasError = Boolean(root.querySelector('.pkpFieldError, .pkpFormField__control [aria-invalid="true"], .pkpFormField--hasError'));
+    const footer = root.querySelector('.pkpFormPage__footer');
+    let notice = root.querySelector('[data-ay-form-error-notice]');
+    if (!hasError) {
+      if (notice) notice.remove();
+      return;
+    }
+    if (!footer) return;
+    if (!notice) {
+      notice = document.createElement('p');
+      notice.setAttribute('data-ay-form-error-notice', '1');
+      notice.setAttribute('role', 'status');
+      notice.setAttribute('aria-live', 'polite');
+      notice.className = 'ay-form-error-notice';
+      footer.insertBefore(notice, footer.firstChild);
+    }
+    notice.textContent = getMessage();
+  };
+
   const scrollToError = () => {
     scheduled = false;
-    const dialog =
-      document.querySelector('.DialogContent[role="dialog"][data-state="open"]') ||
-      document.querySelector('.DialogContent[role="dialog"]');
+    const dialog = getDialog();
     const root = dialog || document;
     const errorNode = root.querySelector(
       '.pkpFormField--hasError .pkpFormField__control input, .pkpFormField--hasError .pkpFormField__control select, .pkpFormField--hasError .pkpFormField__control textarea, .pkpFormField__control [aria-invalid="true"], .pkpFieldError'
     );
+    syncErrorNotice();
     if (!errorNode) return;
 
     const target =
@@ -44,7 +75,7 @@ function initWizardErrorFocus() {
   const schedule = () => {
     if (scheduled) return;
     scheduled = true;
-    requestAnimationFrame(() => setTimeout(scrollToError, 60));
+    requestAnimationFrame(() => setTimeout(() => { scrollToError(); syncErrorNotice(); }, 60));
   };
 
   const observer = new MutationObserver((mutations) => {
@@ -86,9 +117,12 @@ function initWizardErrorFocus() {
     if (!label) return;
     if (['simpan', 'save', 'submit', 'lanjutkan', 'continue'].some((term) => label.includes(term))) {
       schedule();
-      setTimeout(scrollToError, 250);
+      setTimeout(() => { scrollToError(); syncErrorNotice(); }, 250);
+      setTimeout(syncErrorNotice, 900);
     }
   }, true);
+
+  setInterval(syncErrorNotice, 1200);
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initWizardErrorFocus);
