@@ -4,7 +4,7 @@
   "description": "AR-RASULI OJS 3.5 theme assets (local build)",
   "scripts": {
     "dev": "vite build --watch --mode development",
-    "build": "vite build",
+    "build": "vite build && node scripts/extract-css.mjs && node scripts/build-wizard-css.mjs",
     "check": "node scripts/check-no-cdn.mjs"
   },
   "license": "UNLICENSED",

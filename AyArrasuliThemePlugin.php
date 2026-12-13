@@ -195,6 +195,10 @@ class AyArrasuliThemePlugin extends \PKP\plugins\ThemePlugin
 
         $this->addStyle('ayarrasuli-app', 'resources/dist/app.css');
         $this->addScript('ayarrasuli-app', 'resources/dist/theme.js');
+        $this->addStyle('ayarrasuli-wizard', 'resources/dist/wizard.css', [
+            'contexts' => ['backend'],
+            'priority' => \PKP\template\PKPTemplateManager::STYLE_SEQUENCE_LATE,
+        ]);
 
         $this->addMenuArea(['primary', 'user', 'arrasuliFooter', 'arrasuliQuickLinks']);
     }

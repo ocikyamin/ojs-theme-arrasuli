@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ayarrasuli-shell-v1';
+const CACHE_NAME = 'ayarrasuli-shell-v2';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
@@ -34,7 +34,22 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  if (/\.(css|js|woff2?|ttf|svg|png|jpg|jpeg|webp|ico)(\?.*)?$/.test(url.pathname)) {
+  if (/\.(css|js)(\?.*)?$/.test(url.pathname)) {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response && response.ok && (response.type === 'basic' || response.type === 'cors')) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy)).catch(() => {});
+          }
+          return response;
+        })
+        .catch(() => caches.match(request))
+    );
+    return;
+  }
+
+  if (/\.(woff2?|ttf|svg|png|jpg|jpeg|webp|ico)(\?.*)?$/.test(url.pathname)) {
     event.respondWith(
       caches.match(request).then((cached) => {
         const network = fetch(request)
