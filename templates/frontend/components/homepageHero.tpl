@@ -101,7 +101,7 @@
 					</div>
 
 					{if $ayShowHeroMetrics}
-						<div class="w-full grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 pt-1">
+						<div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 pt-1">
 							<div class="bg-surface-white/5 backdrop-blur-sm border border-gold-500/30 rounded-md p-3 sm:p-4 min-w-0">
 								<div class="flex items-center gap-1.5 text-gold-400 mb-1">
 									<i class="bx bx-barcode" aria-hidden="true"></i>
@@ -126,20 +126,6 @@
 								{if $currentJournal && $currentJournal->getLocalizedData('publisherInstitution')}
 									<p class="font-body text-body-sm text-gold-300/80 break-words">{$currentJournal->getLocalizedData('publisherInstitution')|escape}</p>
 								{/if}
-							</div>
-							<div class="bg-surface-white/5 backdrop-blur-sm border border-gold-500/30 rounded-md p-3 sm:p-4 min-w-0">
-								<div class="flex items-center gap-1.5 text-gold-400 mb-1">
-									<i class="bx bx-bar-chart-alt-2" aria-hidden="true"></i>
-									<span class="font-label text-label-sm uppercase tracking-wider">{translate key="plugins.themes.ayarrasuli.hero.metricIndexing"}</span>
-								</div>
-								<p class="font-label text-label-md text-surface-white break-words">{if $ayHeroIndexing}{$ayHeroIndexing|escape}{else}—{/if}</p>
-							</div>
-							<div class="bg-surface-white/5 backdrop-blur-sm border border-gold-500/30 rounded-md p-3 sm:p-4 min-w-0">
-								<div class="flex items-center gap-1.5 text-gold-400 mb-1">
-									<i class="bx bx-time-five" aria-hidden="true"></i>
-									<span class="font-label text-label-sm uppercase tracking-wider">{translate key="plugins.themes.ayarrasuli.hero.metricReview"}</span>
-								</div>
-								<p class="font-label text-label-md text-surface-white break-words">{if $ayHeroReviewTime}{$ayHeroReviewTime|escape}{else}—{/if}</p>
 							</div>
 						</div>
 					{/if}
