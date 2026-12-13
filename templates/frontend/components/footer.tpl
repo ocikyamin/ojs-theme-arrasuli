@@ -66,12 +66,6 @@
 				</div>
 			</div>
 
-			{if $pageFooter}
-				<div class="pkp_footer_content mt-6 pt-4 border-t border-gold-500/10 text-xs sm:text-sm text-ivory-50/70 leading-relaxed max-w-3xl">
-					{$pageFooter}
-				</div>
-			{/if}
-
 			<div class="mt-5 pt-4 border-t border-gold-500/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs sm:text-sm text-ivory-50/65">
 				<p>&copy; {$smarty.now|date_format:"Y"}. {translate key="plugins.themes.ayarrasuli.footer.copyright"}</p>
 				<div class="flex flex-wrap items-center gap-x-4 gap-y-2 sm:justify-end">
