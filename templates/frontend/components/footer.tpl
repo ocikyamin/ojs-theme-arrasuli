@@ -20,14 +20,15 @@
 		</div>
 	</div><!-- pkp_structure_content -->
 
-	<footer class="pkp_structure_footer_wrapper relative overflow-hidden bg-maroon-950 text-ivory-50 border-t border-gold-500/30 mt-auto" role="contentinfo">
+	<footer class="pkp_structure_footer_wrapper relative overflow-hidden bg-maroon-950 text-ivory-50 mt-auto" role="contentinfo">
 		<a id="pkp_content_footer"></a>
+		<!-- Thin Glowing Gold Gradient Top Border -->
+		<div class="h-1 w-full bg-gradient-to-r from-maroon-900 via-gold-400 to-maroon-900 shadow-gold-glow" aria-hidden="true"></div>
 		<div class="absolute inset-0 opacity-[0.08] pointer-events-none" style="background-image:url('{$baseUrl}/plugins/themes/ayarrasuli/resources/images/rub-el-hizb-pattern.svg');background-size:180px 180px;background-position:center;" aria-hidden="true"></div>
-		<div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold-500/70 to-transparent" aria-hidden="true"></div>
 		<div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-9">
 			<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
 				<div class="min-w-0 lg:col-span-7">
-					<div class="flex items-center gap-3">
+					<div class="flex flex-col items-start gap-2">
 						{if $displayPageHeaderLogo}
 							<img class="h-10 w-auto shrink-0" src="{$publicFilesDir}/{$displayPageHeaderLogo.uploadName|escape:"url"}" alt="{$displayPageHeaderTitle|escape}" />
 						{/if}
@@ -38,11 +39,6 @@
 							<p class="text-xs sm:text-sm text-gold-300/90 mt-0.5">{translate key="plugins.themes.ayarrasuli.hero.defaultTagline"}</p>
 						</div>
 					</div>
-					{if $currentContext && $currentContext->getLocalizedData('description')}
-						<div class="mt-3 text-sm text-ivory-50/75 leading-relaxed max-w-2xl">
-							{$currentContext->getLocalizedData('description')|strip_unsafe_html}
-						</div>
-					{/if}
 				</div>
 
 				<div class="min-w-0 lg:col-span-5">
@@ -77,7 +73,7 @@
 			{/if}
 
 			<div class="mt-5 pt-4 border-t border-gold-500/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs sm:text-sm text-ivory-50/65">
-				<p>&copy; {$smarty.now|date_format:"%Y"}. {translate key="plugins.themes.ayarrasuli.footer.copyright"}</p>
+				<p>&copy; {$smarty.now|date_format:"Y"}. {translate key="plugins.themes.ayarrasuli.footer.copyright"}</p>
 				<div class="flex flex-wrap items-center gap-x-4 gap-y-2 sm:justify-end">
 					{assign var=ayFooterNote value=$activeTheme->getLocalizedOption('footerNote')}
 					{if $ayFooterNote}<p>{$ayFooterNote|escape}</p>{/if}
