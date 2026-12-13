@@ -25,17 +25,17 @@
 		<div class="absolute inset-0 opacity-[0.08] pointer-events-none" style="background-image:url('{$baseUrl}/plugins/themes/ayarrasuli/resources/images/rub-el-hizb-pattern.svg');background-size:180px 180px;background-position:center;" aria-hidden="true"></div>
 		<div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold-500/70 to-transparent" aria-hidden="true"></div>
 		<div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
-			<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8 lg:gap-10">
-				<div class="min-w-0">
-					<div class="flex items-center gap-3 mb-4">
+			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+				<div class="min-w-0 md:col-span-2 lg:col-span-5">
+					<div class="flex items-start gap-3 mb-4">
 						{if $displayPageHeaderLogo}
-							<img class="h-12 w-auto" src="{$publicFilesDir}/{$displayPageHeaderLogo.uploadName|escape:"url"}" alt="{$displayPageHeaderTitle|escape}" />
+							<img class="h-12 w-auto shrink-0" src="{$publicFilesDir}/{$displayPageHeaderLogo.uploadName|escape:"url"}" alt="{$displayPageHeaderTitle|escape}" />
 						{/if}
 						<div class="min-w-0">
 							<p class="font-display text-lg font-extrabold text-glossy-gold leading-tight">
 								{if $currentContext}{$currentContext->getLocalizedName()|escape}{else}{$siteTitle|escape}{/if}
 							</p>
-							<p class="text-sm text-gold-300/90">{translate key="plugins.themes.ayarrasuli.hero.defaultTagline"}</p>
+							<p class="text-sm text-gold-300/90 mt-1">{translate key="plugins.themes.ayarrasuli.hero.defaultTagline"}</p>
 						</div>
 					</div>
 					{if $currentContext && $currentContext->getLocalizedData('description')}
@@ -45,49 +45,34 @@
 					{/if}
 				</div>
 
-				<div>
-					<h2 class="font-display text-base font-bold text-gold-300 mb-4">{translate key="plugins.themes.ayarrasuli.footer.quickLinks"}</h2>
-					{capture assign="ayFooterMenu"}
-						{load_menu name="arrasuliQuickLinks" id="arrasuliQuickLinks" ulClass="space-y-2 text-sm"}
-					{/capture}
-					{if $ayFooterMenu|trim}
-						<nav aria-label="{translate key="plugins.themes.ayarrasuli.footer.quickLinks"}">{$ayFooterMenu}</nav>
-					{else}
-						{capture assign="primaryFooterMenu"}
-							{load_menu name="primary" id="footerPrimaryNav" ulClass="space-y-2 text-sm"}
-						{/capture}
-						<nav aria-label="{translate key="plugins.themes.ayarrasuli.footer.quickLinks"}">{$primaryFooterMenu}</nav>
-					{/if}
-				</div>
-
-				<div>
+				<div class="min-w-0 lg:col-span-3">
 					<h2 class="font-display text-base font-bold text-gold-300 mb-4">{translate key="plugins.themes.ayarrasuli.footer.contact"}</h2>
 					<ul class="space-y-3 text-sm text-ivory-50/85">
 						{assign var=ayFooterAddress value=$activeTheme->getLocalizedOption('footerAddress')}
 						{assign var=ayFooterEmail value=$activeTheme->getOption('footerEmail')}
 						{assign var=ayFooterPhone value=$activeTheme->getOption('footerPhone')}
 						{if $ayFooterAddress}
-							<li class="flex gap-2"><i class="bx bx-map text-gold-400 mt-0.5" aria-hidden="true"></i><span>{$ayFooterAddress|escape|nl2br}</span></li>
+							<li class="flex items-start gap-2.5"><i class="bx bx-map text-gold-400 mt-0.5 shrink-0" aria-hidden="true"></i><span class="leading-relaxed">{$ayFooterAddress|escape|nl2br}</span></li>
 						{elseif $currentContext && $currentContext->getData('mailingAddress')}
-							<li class="flex gap-2"><i class="bx bx-map text-gold-400 mt-0.5" aria-hidden="true"></i><span>{$currentContext->getData('mailingAddress')|strip_unsafe_html|nl2br}</span></li>
+							<li class="flex items-start gap-2.5"><i class="bx bx-map text-gold-400 mt-0.5 shrink-0" aria-hidden="true"></i><span class="leading-relaxed">{$currentContext->getData('mailingAddress')|strip_unsafe_html|nl2br}</span></li>
 						{/if}
 						{if $ayFooterEmail}
-							<li class="flex gap-2"><i class="bx bx-envelope text-gold-400 mt-0.5" aria-hidden="true"></i><a class="hover:text-gold-300 break-all" href="mailto:{$ayFooterEmail|escape}">{$ayFooterEmail|escape}</a></li>
+							<li class="flex items-start gap-2.5"><i class="bx bx-envelope text-gold-400 mt-0.5 shrink-0" aria-hidden="true"></i><a class="hover:text-gold-300 break-all leading-relaxed" href="mailto:{$ayFooterEmail|escape}">{$ayFooterEmail|escape}</a></li>
 						{elseif $currentContext && $currentContext->getData('contactEmail')}
-							<li class="flex gap-2"><i class="bx bx-envelope text-gold-400 mt-0.5" aria-hidden="true"></i><a class="hover:text-gold-300 break-all" href="mailto:{$currentContext->getData('contactEmail')|escape}">{$currentContext->getData('contactEmail')|escape}</a></li>
+							<li class="flex items-start gap-2.5"><i class="bx bx-envelope text-gold-400 mt-0.5 shrink-0" aria-hidden="true"></i><a class="hover:text-gold-300 break-all leading-relaxed" href="mailto:{$currentContext->getData('contactEmail')|escape}">{$currentContext->getData('contactEmail')|escape}</a></li>
 						{/if}
 						{if $ayFooterPhone}
-							<li class="flex gap-2"><i class="bx bx-phone text-gold-400 mt-0.5" aria-hidden="true"></i><span>{$ayFooterPhone|escape}</span></li>
+							<li class="flex items-start gap-2.5"><i class="bx bx-phone text-gold-400 mt-0.5 shrink-0" aria-hidden="true"></i><span class="leading-relaxed">{$ayFooterPhone|escape}</span></li>
 						{elseif $currentContext && $currentContext->getData('contactPhone')}
-							<li class="flex gap-2"><i class="bx bx-phone text-gold-400 mt-0.5" aria-hidden="true"></i><span>{$currentContext->getData('contactPhone')|escape}</span></li>
+							<li class="flex items-start gap-2.5"><i class="bx bx-phone text-gold-400 mt-0.5 shrink-0" aria-hidden="true"></i><span class="leading-relaxed">{$currentContext->getData('contactPhone')|escape}</span></li>
 						{/if}
 					</ul>
 				</div>
 
-				<div>
+				<div class="min-w-0 lg:col-span-4">
 					<h2 class="font-display text-base font-bold text-gold-300 mb-4">{translate key="about.aboutThisPublishingSystem"}</h2>
 					{if $pageFooter}
-						<div class="pkp_footer_content text-sm text-ivory-50/80 leading-relaxed">
+						<div class="pkp_footer_content text-sm text-ivory-50/80 leading-relaxed max-w-prose">
 							{$pageFooter}
 						</div>
 					{/if}
