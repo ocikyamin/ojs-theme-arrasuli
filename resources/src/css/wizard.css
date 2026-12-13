@@ -873,6 +873,50 @@ body.pkp_page_submission #app-nav [aria-current="page"] {
   }
 }
 
+body.pkp_page_submission .pkpFormField--hasError .pkpFormField__input,
+body.pkp_page_submission .pkpFormField__input[aria-invalid="true"],
+body.pkp_page_submission .pkpFormField__control [aria-invalid="true"] {
+  border-color: #dc2626 !important;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+body.pkp_page_submission .pkpFieldError {
+  margin-top: 0.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  padding: 0.625rem 0.75rem;
+  color: #b91c1c;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+body.pkp_page_submission .pkpFieldError__message {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  line-height: 1.45;
+}
+
+body.pkp_page_submission .pkpFieldError__message .pkpIcon,
+body.pkp_page_submission .pkpFieldError__message svg {
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+  color: #dc2626;
+}
+
+body.pkp_page_submission .pkpFormErrors {
+  margin-bottom: 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  padding: 0.875rem 1rem;
+}
+
+body.pkp_page_submission .pkpFormPage__footer .pkpButton:disabled {
+  cursor: not-allowed;
+}
+
 @media (prefers-reduced-motion: reduce) {
   body.pkp_page_submission .pkpButton,
   body.pkp_page_submission .submissionWizard .pkpSteps__step__label,
