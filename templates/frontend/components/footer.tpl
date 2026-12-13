@@ -24,7 +24,21 @@
 		<a id="pkp_content_footer"></a>
 		<!-- Thin Glowing Gold Gradient Top Border -->
 		<div class="h-1 w-full bg-gradient-to-r from-maroon-900 via-gold-400 to-maroon-900 shadow-gold-glow" aria-hidden="true"></div>
-		<div class="absolute inset-0 opacity-[0.08] pointer-events-none" style="background-image:url('{$baseUrl}/plugins/themes/ayarrasuli/resources/images/rub-el-hizb-pattern.svg');background-size:180px 180px;background-position:center;" aria-hidden="true"></div>
+		<div class="absolute inset-0 pointer-events-none hero-radial-mask" aria-hidden="true">
+			<svg class="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg">
+				<defs>
+					<pattern id="ay-footer-rub-el-hizb-grid" width="96" height="96" patternUnits="userSpaceOnUse">
+						<rect x="24" y="24" width="48" height="48" fill="none" stroke="#D4AF37" stroke-opacity="0.14" stroke-width="1"></rect>
+						<rect x="24" y="24" width="48" height="48" transform="rotate(45 48 48)" fill="none" stroke="#D4AF37" stroke-opacity="0.14" stroke-width="1"></rect>
+						<circle cx="48" cy="48" r="10" fill="none" stroke="#D4AF37" stroke-opacity="0.10" stroke-width="0.75"></circle>
+						<path d="M0 48 H16 M80 48 H96 M48 0 V16 M48 80 V96" stroke="#D4AF37" stroke-opacity="0.09" stroke-width="0.75"></path>
+					</pattern>
+				</defs>
+				<rect width="100%" height="100%" fill="url(#ay-footer-rub-el-hizb-grid)"></rect>
+			</svg>
+		</div>
+		<div class="absolute -bottom-20 -right-16 w-64 h-64 rounded-full bg-gold-500/10 blur-3xl pointer-events-none" aria-hidden="true"></div>
+		<div class="absolute top-0 left-10 w-40 h-40 rounded-full bg-gold-400/5 blur-2xl pointer-events-none" aria-hidden="true"></div>
 		<div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-9">
 			<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
 				<div class="min-w-0 lg:col-span-7">
