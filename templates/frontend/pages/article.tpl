@@ -5,7 +5,6 @@
 
 <div class="page page_article">
 	{include file="frontend/objects/article_details.tpl"}
-	{call_hook name="Templates::Article::Footer::PageFooter"}
 </div>
 
 {include file="frontend/components/footer.tpl"}

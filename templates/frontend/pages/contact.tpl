@@ -11,8 +11,14 @@
 		</div>
 
 		<div class="contact_section grid gap-6 md:grid-cols-2">
+			{if $currentContext && $currentContext->getLocalizedData('publisherInstitution')}
+				<div class="publisher p-4 rounded-lg bg-ivory-50 dark:bg-maroon-950/30 border border-border-subtle dark:border-gold-500/10">
+					<h2 class="font-display text-base font-bold text-maroon-900 dark:text-gold-300 mb-2">{translate key="plugins.themes.ayarrasuli.footer.publisher"}</h2>
+					<div class="text-sm text-ink-600 dark:text-ivory-50/85">{$currentContext->getLocalizedData('publisherInstitution')|escape}</div>
+				</div>
+			{/if}
 			{if $mailingAddress}
-				<div class="address md:col-span-2 p-4 rounded-lg bg-ivory-50 dark:bg-maroon-950/30 border border-border-subtle dark:border-gold-500/10">
+				<div class="address {if !($currentContext && $currentContext->getLocalizedData('publisherInstitution'))}md:col-span-2{/if} p-4 rounded-lg bg-ivory-50 dark:bg-maroon-950/30 border border-border-subtle dark:border-gold-500/10">
 					<h2 class="font-display text-base font-bold text-maroon-900 dark:text-gold-300 mb-2">{translate key="common.mailingAddress"}</h2>
 					<div class="text-sm text-ink-600 dark:text-ivory-50/85">{$mailingAddress|nl2br|strip_unsafe_html}</div>
 				</div>

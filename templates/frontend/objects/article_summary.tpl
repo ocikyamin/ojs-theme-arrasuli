@@ -139,7 +139,7 @@
 			{assign var="ayDoiUrl" value=$ayDoiObject->getData('resolvingUrl')|escape}
 			<a href="{$ayDoiUrl}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-ivory-50 dark:bg-maroon-950 border border-border-subtle dark:border-gold-500/20 text-maroon-900 dark:text-gold-300 hover:border-gold-500 transition-colors duration-150">
 				<i class="bx bx-link-alt text-gold-600 dark:text-gold-400" aria-hidden="true"></i>
-				<span class="font-label text-[11px] sm:text-xs font-semibold tabular-nums break-all">DOI: {$ayDoiObject->getDoi()|escape}</span>
+				<span class="font-label text-[11px] sm:text-xs font-semibold tabular-nums break-all">{translate key="plugins.themes.ayarrasuli.article.doiLabel"}: {$ayDoiObject->getDoi()|escape}</span>
 			</a>
 		{/if}
 		{if $aySubtitle}
@@ -156,27 +156,27 @@
 	{/if}
 
 	<footer class="flex flex-wrap items-center gap-2 pt-3 border-t border-border-subtle dark:border-gold-500/15">
-		{if $ayAbstract}
-			<button type="button" data-abstract-target="abstract-{$article->getId()}" class="toggle-abstract inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded border border-border-subtle dark:border-gold-500/20 bg-ivory-50 dark:bg-maroon-950 text-maroon-900 dark:text-gold-300 hover:bg-maroon-900 hover:text-surface-white dark:hover:bg-gold-500 dark:hover:text-maroon-950 transition-colors duration-150 cursor-pointer" aria-expanded="false" aria-controls="abstract-{$article->getId()}">
-				<i class="bx bx-book-open" aria-hidden="true"></i>
-				<span class="font-label text-xs font-semibold">{translate key="article.abstract"}</span>
-			</button>
-		{else}
-			<a href="{if $journal}{url journal=$journal->getPath() page="article" op="view" path=$articlePath}{else}{url page="article" op="view" path=$articlePath}{/if}" class="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded border border-border-subtle dark:border-gold-500/20 bg-ivory-50 dark:bg-maroon-950 text-maroon-900 dark:text-gold-300 hover:bg-maroon-900 hover:text-surface-white transition-colors duration-150">
-				<i class="bx bx-book-open" aria-hidden="true"></i>
-				<span class="font-label text-xs font-semibold">{translate key="article.abstract"}</span>
-			</a>
-		{/if}
-
 		{if $ayPrimaryGalley && !$hideGalleys}
-			<a href="{$ayGalleyUrl|trim}" class="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded border border-maroon-900/20 dark:border-gold-500/30 bg-ivory-50 dark:bg-maroon-950 text-maroon-900 dark:text-gold-300 hover:bg-maroon-900 hover:text-surface-white dark:hover:bg-gold-500 dark:hover:text-maroon-950 transition-colors duration-150">
-				<i class="bx bxs-file-pdf text-maroon-700 dark:text-gold-400" aria-hidden="true"></i>
+			<a href="{$ayGalleyUrl|trim}" class="btn-glossy-gold inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-md font-semibold">
+				<i class="bx bxs-file-pdf" aria-hidden="true"></i>
 				<span class="font-label text-xs font-semibold">{$ayPrimaryGalley->getGalleyLabel()|escape}</span>
 			</a>
+		{else}
+			<a href="{if $journal}{url journal=$journal->getPath() page="article" op="view" path=$articlePath}{else}{url page="article" op="view" path=$articlePath}{/if}" class="btn-glossy-gold inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-md font-semibold">
+				<i class="bx bx-book-open" aria-hidden="true"></i>
+				<span class="font-label text-xs font-semibold">{translate key="article.details"}</span>
+			</a>
 		{/if}
 
-		<button type="button" data-ay-cite-open class="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded border border-border-subtle dark:border-gold-500/20 bg-surface-white dark:bg-maroon-900/20 text-ink-900 dark:text-ivory-50 hover:border-gold-600 dark:hover:border-gold-400 transition-colors duration-150 cursor-pointer" data-citation="{$ayCiteText|escape:'html'}" data-cite-title-label="{translate key="plugins.themes.ayarrasuli.article.cite"|escape}" data-copy-label="{translate key="plugins.themes.ayarrasuli.article.copyCitation"|escape}" data-copied-label="{translate key="plugins.themes.ayarrasuli.article.copied"|escape}">
-			<i class="bx bx-quote-alt-right text-gold-600 dark:text-gold-400" aria-hidden="true"></i>
+		{if $ayAbstract}
+			<button type="button" data-abstract-target="abstract-{$article->getId()}" class="toggle-abstract inline-flex items-center gap-1.5 px-3 py-2.5 min-h-[44px] rounded-md border border-maroon-900/15 dark:border-gold-500/25 bg-transparent text-maroon-900 dark:text-gold-300 hover:bg-maroon-900/5 dark:hover:bg-gold-500/10 transition-colors duration-150 cursor-pointer" aria-expanded="false" aria-controls="abstract-{$article->getId()}">
+				<i class="bx bx-detail" aria-hidden="true"></i>
+				<span class="font-label text-xs font-semibold">{translate key="article.abstract"}</span>
+			</button>
+		{/if}
+
+		<button type="button" data-ay-cite-open class="inline-flex items-center gap-1.5 px-3 py-2.5 min-h-[44px] rounded-md border border-maroon-900/15 dark:border-gold-500/25 bg-transparent text-maroon-900 dark:text-gold-300 hover:bg-maroon-900/5 dark:hover:bg-gold-500/10 transition-colors duration-150 cursor-pointer" data-citation="{$ayCiteText|escape:'html'}" data-cite-title-label="{translate key="plugins.themes.ayarrasuli.article.cite"|escape}" data-copy-label="{translate key="plugins.themes.ayarrasuli.article.copyCitation"|escape}" data-copied-label="{translate key="plugins.themes.ayarrasuli.article.copied"|escape}">
+			<i class="bx bx-quote-alt-right" aria-hidden="true"></i>
 			<span class="font-label text-xs font-semibold">{translate key="plugins.themes.ayarrasuli.article.cite"}</span>
 		</button>
 	</footer>

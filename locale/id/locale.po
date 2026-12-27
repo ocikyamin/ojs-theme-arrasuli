@@ -57,22 +57,22 @@ msgid "plugins.themes.ayarrasuli.option.heroSubtitle.description"
 msgstr "Teks pendukung di bawah judul hero. Kosongkan untuk memakai deskripsi jurnal."
 
 msgid "plugins.themes.ayarrasuli.option.primaryCtaLabel.label"
-msgstr "Label tombol utama"
+msgstr "Label tombol utama (Kirim Naskah)"
 
 msgid "plugins.themes.ayarrasuli.option.primaryCtaUrl.label"
-msgstr "URL tombol utama"
+msgstr "URL tombol utama (Kirim Naskah)"
 
 msgid "plugins.themes.ayarrasuli.option.primaryCtaUrl.description"
 msgstr "Kosongkan untuk memakai halaman pengiriman naskah bawaan."
 
 msgid "plugins.themes.ayarrasuli.option.secondaryCtaLabel.label"
-msgstr "Label tombol sekunder"
+msgstr "Label tombol kedua (Edisi Terkini)"
 
 msgid "plugins.themes.ayarrasuli.option.secondaryCtaUrl.label"
-msgstr "URL tombol sekunder"
+msgstr "URL tombol kedua (Edisi Terkini)"
 
 msgid "plugins.themes.ayarrasuli.option.secondaryCtaUrl.description"
-msgstr "Kosongkan untuk memakai halaman edisi terkini."
+msgstr "Kosongkan untuk memakai halaman edisi terkini (Current Issue)."
 
 msgid "plugins.themes.ayarrasuli.option.showAnnouncements.label"
 msgstr "Pengumuman"
@@ -80,35 +80,74 @@ msgstr "Pengumuman"
 msgid "plugins.themes.ayarrasuli.option.showAnnouncements.option"
 msgstr "Tampilkan bagian pengumuman di beranda"
 
-msgid "plugins.themes.ayarrasuli.option.enablePwa.label"
+msgid "plugins.themes.ayarrasuli.option.showDescriptionInJournalIndex.label"
+msgstr "Tentang jurnal"
+
+msgid "plugins.themes.ayarrasuli.option.showDescriptionInJournalIndex.option"
+msgstr "Tampilkan blok deskripsi jurnal di beranda"
+
+msgid "plugins.themes.ayarrasuli.option.useHomepageImageAsHeader.label"
+msgstr "Gambar beranda sebagai header"
+
+msgid "plugins.themes.ayarrasuli.option.useHomepageImageAsHeader.description"
+msgstr "Jika aktif, gunakan gambar beranda yang diunggah sebagai latar header (bergantung tema)."
+
+msgid "plugins.themes.ayarrasuli.option.useHomepageImageAsHeader.option"
+msgstr "Gunakan gambar beranda sebagai latar header"
+
+msgid "plugins.themes.ayarrasuli.option.showArticleTemplateCard.label"
+msgstr "Kartu template sidebar"
+
+msgid "plugins.themes.ayarrasuli.option.showArticleTemplateCard.option"
+msgstr "Tampilkan kartu template artikel di sidebar"
+
+msgid "plugins.themes.ayarrasuli.option.pwaSettings.label"
 msgstr "Progressive Web App (PWA)"
 
-msgid "plugins.themes.ayarrasuli.option.enablePwa.description"
-msgstr "Aktifkan manifest dan service worker untuk pengalaman seperti aplikasi yang dapat dipasang."
+msgid "plugins.themes.ayarrasuli.option.pwaSettings.description"
+msgstr "Atur PWA dan perilaku tombol pasang aplikasi."
 
 msgid "plugins.themes.ayarrasuli.option.enablePwa.option"
-msgstr "Aktifkan PWA"
-
-msgid "plugins.themes.ayarrasuli.option.showInstallButton.label"
-msgstr "Tombol pasang aplikasi"
-
-msgid "plugins.themes.ayarrasuli.option.showInstallButton.description"
-msgstr "Tampilkan tombol pasang di beranda saat aplikasi dapat dipasang."
+msgstr "Aktifkan PWA (manifest dan service worker)"
 
 msgid "plugins.themes.ayarrasuli.option.showInstallButton.option"
-msgstr "Tampilkan tombol pasang aplikasi"
+msgstr "Tampilkan tombol pasang aplikasi jika tersedia"
+
+msgid "plugins.themes.ayarrasuli.option.topBarSettings.label"
+msgstr "Top bar"
+
+msgid "plugins.themes.ayarrasuli.option.topBarSettings.description"
+msgstr "Pilih info jurnal yang ditampilkan di top bar."
+
+msgid "plugins.themes.ayarrasuli.option.showTopBarIssn.option"
+msgstr "Tampilkan penerbit & ISSN di top bar"
+
+msgid "plugins.themes.ayarrasuli.option.issnPlaceholder.label"
+msgstr "Placeholder ISSN"
+
+msgid "plugins.themes.ayarrasuli.option.issnPlaceholder.description"
+msgstr "Teks yang ditampilkan saat E-ISSN/P-ISSN belum diisi (contoh: xxxx-xxxx)."
+
+msgid "plugins.themes.ayarrasuli.option.showTopBarEmail.option"
+msgstr "Tampilkan email kontak di top bar"
 
 msgid "plugins.themes.ayarrasuli.option.footerAddress.label"
 msgstr "Alamat footer"
 
-msgid "plugins.themes.ayarrasuli.option.footerEmail.label"
-msgstr "Email footer"
-
-msgid "plugins.themes.ayarrasuli.option.footerPhone.label"
-msgstr "Telepon footer"
-
 msgid "plugins.themes.ayarrasuli.option.footerNote.label"
 msgstr "Catatan footer"
+
+msgid "plugins.themes.ayarrasuli.option.footerMapEmbed.label"
+msgstr "Embed peta footer"
+
+msgid "plugins.themes.ayarrasuli.option.footerMapEmbed.description"
+msgstr "Tempel link embed Google Maps (URL src) saja, tanpa tag iframe."
+
+msgid "plugins.themes.ayarrasuli.option.footerHyperlinks.label"
+msgstr "Hyperlink footer"
+
+msgid "plugins.themes.ayarrasuli.option.footerHyperlinks.description"
+msgstr "Satu tautan eksternal per baris dengan format Label|https://contoh.org"
 
 msgid "plugins.themes.ayarrasuli.skipToContent"
 msgstr "Loncat ke konten"
@@ -146,6 +185,18 @@ msgstr "Pemasangan tidak tersedia"
 msgid "plugins.themes.ayarrasuli.install.dismiss"
 msgstr "Tutup pesan pemasangan"
 
+msgid "plugins.themes.ayarrasuli.install.helpTitle"
+msgstr "Pasang Aplikasi"
+
+msgid "plugins.themes.ayarrasuli.install.helpGeneric"
+msgstr "Buka menu browser lalu pilih “Pasang aplikasi” atau “Tambahkan ke Layar Utama”."
+
+msgid "plugins.themes.ayarrasuli.install.helpIos"
+msgstr "Ketuk tombol Bagikan di Safari, lalu pilih “Tambahkan ke Layar Utama”."
+
+msgid "plugins.themes.ayarrasuli.install.helpAndroid"
+msgstr "Buka menu browser, lalu pilih “Pasang aplikasi” atau “Tambahkan ke layar utama”."
+
 msgid "plugins.themes.ayarrasuli.colorMode.light"
 msgstr "Mode terang"
 
@@ -172,6 +223,16 @@ msgstr "Belum ada edisi yang tersedia."
 
 msgid "plugins.themes.ayarrasuli.footer.quickLinks"
 msgstr "Tautan Cepat"
+
+msgid "plugins.themes.ayarrasuli.footer.information"
+msgstr "Informasi"
+
+
+msgid "plugins.themes.ayarrasuli.footer.publisher"
+msgstr "Penerbit"
+
+msgid "plugins.themes.ayarrasuli.footer.hyperlinks"
+msgstr "HyperLink"
 
 msgid "plugins.themes.ayarrasuli.footer.contact"
 msgstr "Kontak"
@@ -215,11 +276,6 @@ msgstr "Label badge hero"
 msgid "plugins.themes.ayarrasuli.option.heroBadgeLabel.description"
 msgstr "Teks singkat di badge atas hero. Kosongkan untuk memakai default locale."
 
-msgid "plugins.themes.ayarrasuli.option.heroArabicTitle.label"
-msgstr "Judul Arab hero"
-
-msgid "plugins.themes.ayarrasuli.option.heroArabicTitle.description"
-msgstr "Aksen Arab opsional di samping judul hero. Kosongkan untuk menyembunyikan."
 
 msgid "plugins.themes.ayarrasuli.option.showHeroSearch.label"
 msgstr "Pencarian hero"
@@ -272,6 +328,9 @@ msgstr "Prefiks DOI"
 msgid "plugins.themes.ayarrasuli.hero.metricIndexing"
 msgstr "Indeksasi"
 
+msgid "plugins.themes.ayarrasuli.hero.metricReviewTime"
+msgstr "Waktu Tinjau Sejawat"
+
 msgid "plugins.themes.ayarrasuli.hero.metricReview"
 msgstr "Waktu Review"
 
@@ -281,11 +340,6 @@ msgstr "e-ISSN"
 msgid "plugins.themes.ayarrasuli.hero.metricIssnPrint"
 msgstr "p-ISSN"
 
-msgid "plugins.themes.ayarrasuli.option.brandArabicAccent.label"
-msgstr "Aksen Arab pada merek"
-
-msgid "plugins.themes.ayarrasuli.option.brandArabicAccent.description"
-msgstr "Teks Arab opsional di samping nama jurnal pada navbar. Kosongkan untuk menyembunyikan."
 
 msgid "plugins.themes.ayarrasuli.article.backToIssue"
 msgstr "Kembali ke Terbitan"
@@ -304,6 +358,24 @@ msgstr "Diterima"
 
 msgid "plugins.themes.ayarrasuli.article.accepted"
 msgstr "Disetujui"
+
+msgid "plugins.themes.ayarrasuli.article.share"
+msgstr "Bagikan"
+
+msgid "plugins.themes.ayarrasuli.article.shareWhatsapp"
+msgstr "WhatsApp"
+
+msgid "plugins.themes.ayarrasuli.article.shareX"
+msgstr "X"
+
+msgid "plugins.themes.ayarrasuli.article.shareEmail"
+msgstr "Email"
+
+msgid "plugins.themes.ayarrasuli.article.copyLink"
+msgstr "Salin Tautan"
+
+msgid "plugins.themes.ayarrasuli.article.linkCopied"
+msgstr "Tautan Tersalin"
 
 msgid "plugins.themes.ayarrasuli.article.abstract"
 msgstr "Abstrak"
@@ -346,3 +418,54 @@ msgstr "Penulis koresponden"
 
 msgid "plugins.themes.ayarrasuli.article.fullTextPreview"
 msgstr "Pratinjau Teks Lengkap Artikel"
+
+msgid "plugins.themes.ayarrasuli.sidebar.quickActions"
+msgstr "Aksi Cepat Penulis"
+
+msgid "plugins.themes.ayarrasuli.sidebar.indexing"
+msgstr "Indeksasi & Abstraksi"
+
+msgid "plugins.themes.ayarrasuli.sidebar.onlineSubmission"
+msgstr "Kirim Naskah"
+
+msgid "plugins.themes.ayarrasuli.sidebar.authorGuidelines"
+msgstr "Panduan Penulis"
+
+msgid "plugins.themes.ayarrasuli.sidebar.browseIssues"
+msgstr "Lihat Arsip Terbitan"
+
+msgid "plugins.themes.ayarrasuli.option.articleTemplateUrl.label"
+msgstr "URL Template Artikel"
+
+msgid "plugins.themes.ayarrasuli.option.articleTemplateUrl.description"
+msgstr "Tautan unduh template artikel (mis. file .docx). Jika kosong, tombol template di sidebar mengarah ke halaman Panduan Penulis."
+
+msgid "plugins.themes.ayarrasuli.option.articleTemplateImageUrl.label"
+msgstr "URL gambar template artikel"
+
+msgid "plugins.themes.ayarrasuli.option.articleTemplateImageUrl.description"
+msgstr "URL gambar untuk tombol template artikel di sidebar. Kosongkan untuk memakai gambar bawaan tema."
+
+msgid "plugins.themes.ayarrasuli.article.doiLabel"
+msgstr "DOI"
+
+msgid "plugins.themes.ayarrasuli.a11y.recaptchaResponse"
+msgstr "Respons reCAPTCHA"
+
+msgid "plugins.themes.ayarrasuli.sidebar.articleTemplate"
+msgstr "Template Artikel"
+
+msgid "plugins.themes.ayarrasuli.sidebar.articleTemplateCta"
+msgstr "Unduh Template Artikel"
+
+msgid "plugins.themes.ayarrasuli.sidebar.articleTemplateDesc"
+msgstr "Gunakan format resmi jurnal untuk mempercepat proses peninjauan naskah."
+
+msgid "plugins.themes.ayarrasuli.footer.mapTitle"
+msgstr "Peta lokasi"
+
+msgid "plugins.themes.ayarrasuli.footer.address"
+msgstr "Address"
+
+msgid "plugins.themes.ayarrasuli.footer.contactInfo"
+msgstr "Contact Info"

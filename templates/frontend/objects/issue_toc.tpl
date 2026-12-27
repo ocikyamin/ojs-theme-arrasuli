@@ -28,6 +28,14 @@
 			{/if}
 
 			<div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+				{assign var=ayIssnPlaceholder value=$activeTheme->getOption('issnPlaceholder')}
+				{if !$ayIssnPlaceholder}{assign var=ayIssnPlaceholder value="xxxx-xxxx"}{/if}
+				<div class="pub_id issn inline-flex items-center gap-2 min-w-0">
+					<span class="type font-semibold text-maroon-900 dark:text-gold-300">{translate key="plugins.themes.ayarrasuli.label.issn"}:</span>
+					<span class="id break-all text-ink-600 dark:text-ivory-50/85">
+						{if $currentJournal && $currentJournal->getData('onlineIssn')}E-ISSN {$currentJournal->getData('onlineIssn')|escape}{elseif $currentJournal && $currentJournal->getData('printIssn')}P-ISSN {$currentJournal->getData('printIssn')|escape}{else}E-ISSN {$ayIssnPlaceholder|escape}{/if}{if $currentJournal && $currentJournal->getData('onlineIssn') && $currentJournal->getData('printIssn')} <span class="opacity-60">|</span> P-ISSN {$currentJournal->getData('printIssn')|escape}{/if}
+					</span>
+				</div>
 				{assign var=doiObject value=$issue->getData('doiObject')}
 				{if $doiObject}
 					{assign var="doiUrl" value=$doiObject->getData('resolvingUrl')|escape}

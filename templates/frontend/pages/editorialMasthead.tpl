@@ -19,14 +19,22 @@
 								{/if}
 								<div class="name font-semibold text-ink-900 dark:text-ivory-50">
 									{$mastheadUser['user']->getFullName()|escape}
-									{if $mastheadUser['user']->getData('orcid') && $mastheadUser['user']->hasVerifiedOrcid()}
+									{if $mastheadUser['user']->getData('orcid')}
 										<span class="orcid ml-1 align-middle">
-											<a href="{$mastheadUser['user']->getData('orcid')|escape}" target="_blank" aria-label="{translate key="common.editorialHistory.page.orcidLink" name=$mastheadUser['user']->getFullName()|escape}">{$orcidIcon}</a>
+											<a href="{$mastheadUser['user']->getData('orcid')|escape}" target="_blank" rel="noopener noreferrer" aria-label="{translate key="common.editorialHistory.page.orcidLink" name=$mastheadUser['user']->getFullName()|escape}">
+												{if $mastheadUser['user']->hasVerifiedOrcid()}{$orcidIcon}{else}<span class="text-xs font-semibold text-maroon-800 dark:text-gold-300 underline">ORCID</span>{/if}
+											</a>
 										</span>
 									{/if}
 								</div>
 								{if !empty($mastheadUser['user']->getLocalizedData('affiliation'))}
 									<div class="affiliation text-sm text-ink-600 dark:text-ivory-50/75 mt-1">{$mastheadUser['user']->getLocalizedData('affiliation')|escape}</div>
+								{/if}
+								{if $mastheadUser['user']->getCountryLocalized()}
+									<div class="country text-sm text-ink-600 dark:text-ivory-50/75">{$mastheadUser['user']->getCountryLocalized()|escape}</div>
+								{/if}
+								{if $mastheadUser['user']->getLocalizedData('biography')}
+									<div class="biography text-sm text-ink-600 dark:text-ivory-50/75 mt-2">{$mastheadUser['user']->getLocalizedData('biography')|strip_unsafe_html|truncate:220:"…"}</div>
 								{/if}
 							{/strip}
 						</li>
@@ -47,9 +55,21 @@
 			{foreach from=$reviewers item="reviewer"}
 				<li class="p-4 rounded-lg bg-ivory-50 dark:bg-maroon-950/30 border border-border-subtle dark:border-gold-500/10">
 					{strip}
-						<div class="name font-semibold text-ink-900 dark:text-ivory-50">{$reviewer->getFullName()|escape}</div>
+						<div class="name font-semibold text-ink-900 dark:text-ivory-50">
+							{$reviewer->getFullName()|escape}
+							{if $reviewer->getData('orcid')}
+								<span class="orcid ml-1 align-middle">
+									<a href="{$reviewer->getData('orcid')|escape}" target="_blank" rel="noopener noreferrer" aria-label="{translate key="common.editorialHistory.page.orcidLink" name=$reviewer->getFullName()|escape}">
+										{if $reviewer->hasVerifiedOrcid()}{$orcidIcon}{else}<span class="text-xs font-semibold text-maroon-800 dark:text-gold-300 underline">ORCID</span>{/if}
+									</a>
+								</span>
+							{/if}
+						</div>
 						{if !empty($reviewer->getLocalizedData('affiliation'))}
 							<div class="affiliation text-sm text-ink-600 dark:text-ivory-50/75 mt-1">{$reviewer->getLocalizedData('affiliation')|escape}</div>
+						{/if}
+						{if $reviewer->getCountryLocalized()}
+							<div class="country text-sm text-ink-600 dark:text-ivory-50/75">{$reviewer->getCountryLocalized()|escape}</div>
 						{/if}
 					{/strip}
 				</li>

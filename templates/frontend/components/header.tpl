@@ -21,40 +21,85 @@
 {if !$pageTitleTranslated}{capture assign="pageTitleTranslated"}{translate key=$pageTitle}{/capture}{/if}
 {include file="frontend/components/headerHead.tpl"}
 <body class="pkp_page_{$requestedPage|escape|default:"index"} pkp_op_{$requestedOp|escape|default:"index"}{if $showingLogo} has_site_logo{/if} bg-ivory-50 text-ink-900 dark:bg-maroon-950 dark:text-ivory-50 font-body antialiased" dir="{$currentLocaleLangDir|escape|default:"ltr"}">
-<div class="pkp_structure_page min-h-screen flex flex-col" data-theme-root>
+<div class="pkp_structure_page min-h-screen flex flex-col" data-theme-root data-base-url="{$baseUrl|escape}" data-sw-url="{$aySwUrl|escape}" data-sw-scope="{$ayPwaScope|escape}">
 
-	<header class="pkp_structure_head" id="headerNavigationContainer" role="banner">
-		{include file="frontend/components/skipLinks.tpl"}
+	{assign var=ayHeaderImage value=""}
+	{if $activeTheme->getOption('useHomepageImageAsHeader') && $currentContext}
+		{assign var=ayHomepageImage value=$currentContext->getLocalizedData('homepageImage')}
+		{if $ayHomepageImage && $ayHomepageImage.uploadName}
+			{assign var=ayHeaderImage value=$ayHomepageImage.uploadName}
+		{/if}
+	{/if}
+	{assign var=ayIsHomepage value=($requestedPage|default:'index' == 'index' && $requestedOp|default:'index' == 'index' && $currentContext)}
+	{assign var=ayIsArticle value=($requestedPage|default:'' == 'article' && $requestedOp|default:'' == 'view' && isset($article) && $article && !$galley && $issue)}
+	{assign var=ayHeaderOverlay value=($ayIsHomepage && !$ayHeaderImage)}
+	<header class="pkp_structure_head ay-header relative z-30{if $ayHeaderOverlay} ay-header--overlay{/if}" role="banner"{if $ayHeaderOverlay} data-ay-header-overlay="1"{/if}>
+		<a class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-maroon-900 focus:text-gold-300 focus:px-4 focus:py-2 focus:rounded" href="#pkp_content_main">{translate key="navigation.skip.main"}</a>
+		<a class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-44 focus:z-50 focus:bg-maroon-900 focus:text-gold-300 focus:px-4 focus:py-2 focus:rounded" href="#pkp_content_nav">{translate key="navigation.skip.nav"}</a>
+		<a class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-80 focus:z-50 focus:bg-maroon-900 focus:text-gold-300 focus:px-4 focus:py-2 focus:rounded" href="#pkp_content_footer">{translate key="navigation.skip.footer"}</a>
 
-		<div class="bg-maroon-950 text-gold-300 border-b border-gold-500/20">
+		<div class="ay-topbar bg-maroon-950 text-gold-300 border-b border-gold-500/20">
 			<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
-				<div class="flex flex-wrap items-center gap-x-4 gap-y-1 min-w-0">
-					{if $currentContext && $currentContext->getData('onlineIssn')}
+				{assign var=ayShowTopBarIdentity value=$activeTheme->getOption('showTopBarIssn')}
+				{assign var=ayShowTopBarEmail value=$activeTheme->getOption('showTopBarEmail')}
+				{assign var=ayPublisherInstitution value=""}
+				{assign var=ayOnlineIssn value=""}
+				{assign var=ayPrintIssn value=""}
+				{assign var=ayIssnPlaceholder value=$activeTheme->getOption('issnPlaceholder')}
+				{if !$ayIssnPlaceholder}{assign var=ayIssnPlaceholder value="xxxx-xxxx"}{/if}
+				{if $currentContext}
+					{assign var=ayPublisherInstitution value=$currentContext->getLocalizedData('publisherInstitution')}
+					{assign var=ayOnlineIssn value=$currentContext->getData('onlineIssn')}
+					{assign var=ayPrintIssn value=$currentContext->getData('printIssn')}
+				{/if}
+				<div class="flex flex-wrap items-center gap-x-3 sm:gap-x-4 gap-y-1 min-w-0">
+					{if ($ayShowTopBarIdentity !== false)}
+						{if $ayPublisherInstitution}
+							<span class="hidden md:inline-flex items-center gap-1.5 min-w-0">
+								<i class="bx bx-buildings text-gold-400" aria-hidden="true"></i>
+								<span class="truncate">{$ayPublisherInstitution|escape}</span>
+							</span>
+						{/if}
 						<span class="inline-flex items-center gap-1.5 min-w-0">
 							<i class="bx bx-barcode text-gold-400" aria-hidden="true"></i>
-							<span class="truncate">{$currentContext->getData('onlineIssn')|escape}</span>
+							<span class="truncate">
+								{if $ayOnlineIssn}E-ISSN: {$ayOnlineIssn|escape}{elseif $ayPrintIssn}P-ISSN: {$ayPrintIssn|escape}{else}E-ISSN: {$ayIssnPlaceholder|escape}{/if}{if $ayOnlineIssn && $ayPrintIssn}<span class="opacity-70"> / </span>P-ISSN: {$ayPrintIssn|escape}{/if}
+							</span>
 						</span>
 					{/if}
-					{if $currentContext && $currentContext->getData('contactEmail')}
-						<a class="inline-flex items-center gap-1.5 min-w-0 hover:text-gold-400 transition-colors" href="mailto:{$currentContext->getData('contactEmail')|escape}">
+					{if ($ayShowTopBarEmail !== false) && $currentContext && $currentContext->getData('contactEmail')}
+						<a class="hidden md:inline-flex items-center gap-1.5 min-w-0 hover:text-gold-400 transition-colors" href="mailto:{$currentContext->getData('contactEmail')|escape}">
 							<i class="bx bx-envelope" aria-hidden="true"></i>
 							<span class="truncate">{$currentContext->getData('contactEmail')|escape}</span>
 						</a>
 					{/if}
 				</div>
-				<div class="flex items-center gap-2 sm:gap-3">
-					{if $locales && $locales|@count > 1}
+				<div class="flex items-center gap-2 sm:gap-3 ml-auto">
+					{if $ayEnablePwa && $ayShowInstall}
+						<div class="ay-install-root-host ay-install-root-host--topbar"
+							data-compact="1"
+							data-label="{translate key="plugins.themes.ayarrasuli.install.label"|escape}"
+							data-label-short="{translate key="plugins.themes.ayarrasuli.install.labelShort"|escape}"
+							data-label-installed="{translate key="plugins.themes.ayarrasuli.install.installed"|escape}"></div>
+					{/if}
+					{assign var=ayLocales value=$locales|default:[]}
+					{if (!$ayLocales || $ayLocales|@count < 2) && isset($languageToggleLocales)}{assign var=ayLocales value=$languageToggleLocales}{/if}
+					{if (!$ayLocales || $ayLocales|@count < 2) && isset($ayLocaleNames)}{assign var=ayLocales value=$ayLocaleNames}{/if}
+					{if $ayLocales && $ayLocales|@count > 1}
+						{assign var=ayCurrentLocaleFlag value=""}
+						{if isset($ayLocaleFlags[$currentLocale])}{assign var=ayCurrentLocaleFlag value=$ayLocaleFlags[$currentLocale]}{/if}
 						<details class="relative group">
 							<summary class="list-none inline-flex items-center gap-1.5 px-2 py-1 rounded cursor-pointer hover:bg-white/5 focus:outline-none focus:ring-2 focus:ring-gold-500" aria-label="{translate key="common.language"}">
-								<i class="bx bx-globe" aria-hidden="true"></i>
-								<span class="hidden sm:inline">{foreach from=$locales item=localeName key=localeKey}{if $localeKey == $currentLocale}{$localeName|escape}{/if}{/foreach}</span>
-								<i class="bx bx-chevron-down" aria-hidden="true"></i>
+								{if $ayCurrentLocaleFlag}<span class="ay-lang-flag" aria-hidden="true">{$ayCurrentLocaleFlag}</span>{else}<i class="bx bx-globe" aria-hidden="true"></i>{/if}
+								<span class="hidden sm:inline">{foreach from=$ayLocales item=localeName key=localeKey}{if $localeKey == $currentLocale}{$localeName|escape}{/if}{/foreach}</span>
+								<i class="bx bx-chevron-down text-xs opacity-80" aria-hidden="true"></i>
 							</summary>
-							<ul class="absolute right-0 mt-2 min-w-[180px] bg-surface-white text-ink-900 dark:bg-maroon-900 dark:text-ivory-50 border border-border-subtle dark:border-gold-500/20 rounded-md shadow-card-royal py-1 z-50">
-								{foreach from=$locales item=localeName key=localeKey}
+							<ul class="absolute right-0 mt-2 min-w-[190px] bg-surface-white text-ink-900 dark:bg-maroon-900 dark:text-ivory-50 border border-border-subtle dark:border-gold-500/20 rounded-md shadow-card-royal py-1 z-50">
+								{foreach from=$ayLocales item=localeName key=localeKey}
 									<li>
-										<a class="block px-3 py-2 text-sm hover:bg-ivory-50 dark:hover:bg-maroon-800 focus:outline-none focus:ring-2 focus:ring-gold-500{if $localeKey == $currentLocale} font-semibold text-maroon-900 dark:text-gold-300{/if}" href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="user" op="setLocale" path=$localeKey source=$smarty.server.REQUEST_URI}" hreflang="{$localeKey|replace:"_":"-"}">
-											{$localeName|escape}
+										<a class="flex items-center gap-2.5 px-3 py-2 text-sm hover:bg-ivory-50 dark:hover:bg-maroon-800 focus:outline-none focus:ring-2 focus:ring-gold-500{if $localeKey == $currentLocale} font-semibold text-maroon-900 dark:text-gold-300{/if}" href="{url router=PKP\core\PKPApplication::ROUTE_PAGE page="user" op="setLocale" path=$localeKey source=$smarty.server.REQUEST_URI}" hreflang="{$localeKey|replace:"_":"-"}"{if $localeKey == $currentLocale} aria-current="true"{/if}>
+											<span class="ay-lang-flag" aria-hidden="true">{if isset($ayLocaleFlags[$localeKey])}{$ayLocaleFlags[$localeKey]}{else}🌐{/if}</span>
+											<span class="truncate">{$localeName|escape}</span>
 										</a>
 									</li>
 								{/foreach}
@@ -64,19 +109,12 @@
 					<button type="button" data-color-mode-toggle class="inline-flex items-center justify-center w-10 h-10 rounded hover:bg-white/5 focus:outline-none focus:ring-2 focus:ring-gold-500" aria-label="{translate key="plugins.themes.ayarrasuli.colorMode.toggle"}" aria-pressed="false">
 						<i class="bx bx-moon text-lg" aria-hidden="true"></i>
 					</button>
-					{if !$isUserLoggedIn}
-						<a class="inline-flex items-center gap-1.5 px-2 py-1 rounded hover:bg-white/5 focus:outline-none focus:ring-2 focus:ring-gold-500" href="{url page="login"}">
-							<i class="bx bx-log-in" aria-hidden="true"></i>
-							<span class="hidden sm:inline">{translate key="user.login"}</span>
-						</a>
-					{/if}
 				</div>
 			</div>
 		</div>
 
-		<div class="bg-maroon-900/95 text-ivory-50 sticky top-0 z-40 backdrop-blur-md border-b border-gold-500/25">
+		<div class="ay-mainbar text-ivory-50 sticky top-0 z-40 transition-[background-color,box-shadow,border-color] duration-300{if $ayHeaderOverlay} ay-mainbar--overlay bg-transparent border-b border-transparent{else} bg-maroon-900{/if}">
 			<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-				{assign var=ayBrandArabic value=$activeTheme->getLocalizedOption('brandArabicAccent')}
 				{assign var=ayBrandTagline value=$activeTheme->getLocalizedOption('heroTagline')}
 				{assign var=ayNavCtaLabel value=$activeTheme->getLocalizedOption('primaryCtaLabel')}
 				{assign var=ayNavCtaUrl value=$activeTheme->getOption('primaryCtaUrl')}
@@ -99,9 +137,6 @@
 								<span class="flex flex-col min-w-0">
 									<span class="flex flex-wrap items-baseline gap-x-2 gap-y-0 min-w-0">
 										<span class="font-display text-lg sm:text-xl font-extrabold tracking-tight text-surface-white truncate">{if $displayPageHeaderTitle}{$displayPageHeaderTitle|escape}{elseif $currentContext}{$currentContext->getLocalizedName()|escape}{else}{$siteTitle|escape}{/if}</span>
-										{if $ayBrandArabic}
-											<span class="font-arabic text-base sm:text-lg text-gold-300 leading-none" dir="rtl">{$ayBrandArabic|escape}</span>
-										{/if}
 									</span>
 									<span class="block text-[11px] sm:text-xs text-gold-300/90 truncate tracking-wide">
 										{if $ayBrandTagline}{$ayBrandTagline|escape}{else}{translate key="plugins.themes.ayarrasuli.hero.defaultTagline"}{/if}
@@ -132,18 +167,22 @@
 								{$primaryMenu}
 							</div>
 							<div class="mt-3 pt-3 border-t border-gold-500/15 lg:mt-0 lg:pt-0 lg:border-t-0 flex flex-col lg:flex-row lg:items-center gap-3 lg:gap-2 xl:gap-3 shrink-0 lg:pl-2 xl:pl-4 lg:border-l lg:border-gold-500/20">
-								<div class="pkp_navigation_user_wrapper relative" id="navigationUserWrapper">
-									{load_menu name="user" id="navigationUser" ulClass="pkp_navigation_user flex flex-col lg:flex-row lg:items-center gap-1 lg:gap-2" liClass="profile"}
-								</div>
+								{if $isUserLoggedIn}
+									<div class="pkp_navigation_user_wrapper relative" id="navigationUserWrapper">
+										{load_menu name="user" id="navigationUser" ulClass="pkp_navigation_user flex flex-col lg:flex-row lg:items-center gap-1 lg:gap-2" liClass="profile"}
+									</div>
+								{/if}
 								{if $currentContext && $requestedPage !== 'search'}
 									<a href="{url page="search"}" class="hidden lg:inline-flex items-center justify-center w-11 h-11 rounded hover:bg-white/5 focus:outline-none focus:ring-2 focus:ring-gold-500 text-ivory-50/90 hover:text-gold-300" aria-label="{translate key="common.search"}">
 										<i class="bx bx-search text-xl" aria-hidden="true"></i>
 									</a>
 								{/if}
-								<a href="{if $ayNavCtaUrl}{$ayNavCtaUrl|escape}{else}{$ayDefaultNavCtaUrl}{/if}" class="btn-glossy-gold inline-flex items-center justify-center gap-2 px-4 xl:px-5 py-2.5 rounded whitespace-nowrap min-h-[44px] w-full sm:w-auto">
-									<i class="bx bxs-paper-plane text-base" aria-hidden="true"></i>
-									<span class="font-headline text-sm font-bold">{if $ayNavCtaLabel}{$ayNavCtaLabel|escape}{else}{translate key="plugins.themes.ayarrasuli.hero.defaultPrimaryCta"}{/if}</span>
-								</a>
+								{if !$isUserLoggedIn}
+									<a href="{url page="login"}" class="btn-glossy-gold inline-flex items-center justify-center gap-2 px-4 xl:px-5 py-2.5 rounded whitespace-nowrap min-h-[44px] w-full sm:w-auto">
+										<i class="bx bx-log-in text-base" aria-hidden="true"></i>
+										<span class="font-headline text-sm font-bold">{translate key="user.login"}</span>
+									</a>
+								{/if}
 							</div>
 						</div>
 					</nav>
@@ -154,6 +193,12 @@
 
 	{assign var=ayIsHomepage value=($requestedPage|default:'index' == 'index' && $requestedOp|default:'index' == 'index' && $currentContext)}
 	{assign var=ayIsArticle value=($requestedPage|default:'' == 'article' && $requestedOp|default:'' == 'view' && isset($article) && $article && !$galley && $issue)}
+
+	{if $ayHeaderImage && $ayIsHomepage}
+		<div class="ay-homepage-header-image w-full overflow-hidden bg-maroon-950">
+			<img class="w-full h-auto block max-h-[260px] sm:max-h-[360px] lg:max-h-[420px] object-cover" src="{$publicFilesDir}/{$ayHeaderImage|escape:"url"}" alt="{if $ayHomepageImage.altText}{$ayHomepageImage.altText|escape}{/if}">
+		</div>
+	{/if}
 	{if $isFullWidth || $ayIsArticle}
 		{assign var=hasSidebar value=0}
 	{/if}
@@ -164,7 +209,7 @@
 		{elseif $ayIsArticle}
 			{include file="frontend/components/articleHero.tpl"}
 		{/if}
-		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8{if $ayIsHomepage} pt-4 sm:pt-6 lg:pt-8 pb-6 sm:pb-8 lg:pb-10{elseif $ayIsArticle} pt-6 sm:pt-8 lg:pt-10 pb-8 sm:pb-10{else} py-6 sm:py-8 lg:py-10{/if}">
+		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8{if $ayIsHomepage} pt-6 sm:pt-8 lg:pt-10 pb-6 sm:pb-8 lg:pb-10{elseif $ayIsArticle} pt-6 sm:pt-8 lg:pt-10 pb-8 sm:pb-10{else} py-6 sm:py-8 lg:py-10{/if}">
 			<div class="{if $ayIsArticle}lg:block{else}lg:grid lg:grid-cols-12 lg:gap-8{/if}">
 				<main class="pkp_structure_main {if $ayIsArticle}w-full min-w-0{else}lg:col-span-8 xl:col-span-9 min-w-0{/if}" role="main">
 					<a id="pkp_content_main"></a>

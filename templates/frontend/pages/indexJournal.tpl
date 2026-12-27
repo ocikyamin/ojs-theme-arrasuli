@@ -10,12 +10,6 @@
 		</section>
 	{/if}
 
-	{if $activeTheme && !$activeTheme->getOption('useHomepageImageAsHeader') && $homepageImage}
-		<div class="homepage_image mb-8 rounded-xl overflow-hidden border border-border-subtle bg-surface-white shadow-card-royal">
-			<img class="w-full h-auto" src="{$publicFilesDir}/{$homepageImage.uploadName|escape:"url"}"{if $homepageImage.altText} alt="{$homepageImage.altText|escape}"{/if}>
-		</div>
-	{/if}
-
 	{assign var=showJournalDesc value=false}
 	{if $activeTheme && $activeTheme->getOption('showDescriptionInJournalIndex')}
 		{assign var=showJournalDesc value=true}
@@ -39,7 +33,7 @@
 
 	{if $issue}
 		<section class="current_issue mb-8 sm:mb-10" id="homepageIssue">
-			<div class="flex items-end justify-between gap-4 mb-5">
+			<div class="flex items-end justify-between gap-4 mb-6">
 				<div>
 					<p class="text-xs font-semibold tracking-[0.16em] uppercase text-gold-600 dark:text-gold-300 mb-1">{translate key="plugins.themes.ayarrasuli.section.currentIssueEyebrow"}</p>
 					<h2 class="font-display text-2xl sm:text-3xl font-bold text-maroon-900 dark:text-ivory-50">{translate key="journal.currentIssue"}</h2>
@@ -51,7 +45,7 @@
 				</a>
 			</div>
 
-			<div class="bg-surface-white dark:bg-maroon-900/20 border border-border-subtle dark:border-gold-500/15 rounded-xl shadow-card-royal p-4 sm:p-6">
+			<div class="bg-transparent">
 				{include file="frontend/objects/issue_toc.tpl" heading="h3"}
 			</div>
 

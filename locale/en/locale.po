@@ -42,7 +42,7 @@ msgid "plugins.themes.ayarrasuli.option.heroTagline.label"
 msgstr "Hero tagline"
 
 msgid "plugins.themes.ayarrasuli.option.heroTagline.description"
-msgstr "Short label above the hero title. Leave empty to use journal context."
+msgstr "Tagline shown in header, hero, and footer. Leave empty to use the locale default."
 
 msgid "plugins.themes.ayarrasuli.option.heroTitle.label"
 msgstr "Hero title"
@@ -57,22 +57,22 @@ msgid "plugins.themes.ayarrasuli.option.heroSubtitle.description"
 msgstr "Supporting text below the hero title. Leave empty to use the journal description."
 
 msgid "plugins.themes.ayarrasuli.option.primaryCtaLabel.label"
-msgstr "Primary button label"
+msgstr "Primary button label (Submit Manuscript)"
 
 msgid "plugins.themes.ayarrasuli.option.primaryCtaUrl.label"
-msgstr "Primary button URL"
+msgstr "Primary button URL (Submit Manuscript)"
 
 msgid "plugins.themes.ayarrasuli.option.primaryCtaUrl.description"
 msgstr "Leave empty to use the default submissions page."
 
 msgid "plugins.themes.ayarrasuli.option.secondaryCtaLabel.label"
-msgstr "Secondary button label"
+msgstr "Secondary button label (Current Issue)"
 
 msgid "plugins.themes.ayarrasuli.option.secondaryCtaUrl.label"
-msgstr "Secondary button URL"
+msgstr "Secondary button URL (Current Issue)"
 
 msgid "plugins.themes.ayarrasuli.option.secondaryCtaUrl.description"
-msgstr "Leave empty to use the current issue page."
+msgstr "Leave empty to use the current issue page (Current Issue)."
 
 msgid "plugins.themes.ayarrasuli.option.showAnnouncements.label"
 msgstr "Announcements"
@@ -80,35 +80,74 @@ msgstr "Announcements"
 msgid "plugins.themes.ayarrasuli.option.showAnnouncements.option"
 msgstr "Show announcements section on homepage"
 
-msgid "plugins.themes.ayarrasuli.option.enablePwa.label"
+msgid "plugins.themes.ayarrasuli.option.showDescriptionInJournalIndex.label"
+msgstr "About this journal"
+
+msgid "plugins.themes.ayarrasuli.option.showDescriptionInJournalIndex.option"
+msgstr "Show journal description block on homepage"
+
+msgid "plugins.themes.ayarrasuli.option.useHomepageImageAsHeader.label"
+msgstr "Homepage image as header"
+
+msgid "plugins.themes.ayarrasuli.option.useHomepageImageAsHeader.description"
+msgstr "When enabled, use the uploaded homepage image as header background (theme-dependent)."
+
+msgid "plugins.themes.ayarrasuli.option.useHomepageImageAsHeader.option"
+msgstr "Use homepage image as header background"
+
+msgid "plugins.themes.ayarrasuli.option.showArticleTemplateCard.label"
+msgstr "Sidebar template card"
+
+msgid "plugins.themes.ayarrasuli.option.showArticleTemplateCard.option"
+msgstr "Show article template card in sidebar"
+
+msgid "plugins.themes.ayarrasuli.option.pwaSettings.label"
 msgstr "Progressive Web App (PWA)"
 
-msgid "plugins.themes.ayarrasuli.option.enablePwa.description"
-msgstr "Enable manifest and service worker for installable, app-like experience."
+msgid "plugins.themes.ayarrasuli.option.pwaSettings.description"
+msgstr "Configure PWA and install button behavior."
 
 msgid "plugins.themes.ayarrasuli.option.enablePwa.option"
-msgstr "Enable PWA"
-
-msgid "plugins.themes.ayarrasuli.option.showInstallButton.label"
-msgstr "Install button"
-
-msgid "plugins.themes.ayarrasuli.option.showInstallButton.description"
-msgstr "Show install button on homepage when the app is installable."
+msgstr "Enable PWA (manifest and service worker)"
 
 msgid "plugins.themes.ayarrasuli.option.showInstallButton.option"
-msgstr "Show install button"
+msgstr "Show install button when available"
+
+msgid "plugins.themes.ayarrasuli.option.topBarSettings.label"
+msgstr "Top bar"
+
+msgid "plugins.themes.ayarrasuli.option.topBarSettings.description"
+msgstr "Choose which journal info appears in the top bar."
+
+msgid "plugins.themes.ayarrasuli.option.showTopBarIssn.option"
+msgstr "Show publisher & ISSN in top bar"
+
+msgid "plugins.themes.ayarrasuli.option.issnPlaceholder.label"
+msgstr "ISSN placeholder"
+
+msgid "plugins.themes.ayarrasuli.option.issnPlaceholder.description"
+msgstr "Text shown when E-ISSN/P-ISSN is empty (example: xxxx-xxxx)."
+
+msgid "plugins.themes.ayarrasuli.option.showTopBarEmail.option"
+msgstr "Show contact email in top bar"
 
 msgid "plugins.themes.ayarrasuli.option.footerAddress.label"
 msgstr "Footer address"
 
-msgid "plugins.themes.ayarrasuli.option.footerEmail.label"
-msgstr "Footer email"
-
-msgid "plugins.themes.ayarrasuli.option.footerPhone.label"
-msgstr "Footer phone"
-
 msgid "plugins.themes.ayarrasuli.option.footerNote.label"
 msgstr "Footer note"
+
+msgid "plugins.themes.ayarrasuli.option.footerMapEmbed.label"
+msgstr "Footer map embed"
+
+msgid "plugins.themes.ayarrasuli.option.footerMapEmbed.description"
+msgstr "Paste the map embed HTML (iframe) to display on the right side of the footer."
+
+msgid "plugins.themes.ayarrasuli.option.footerHyperlinks.label"
+msgstr "Footer hyperlinks"
+
+msgid "plugins.themes.ayarrasuli.option.footerHyperlinks.description"
+msgstr "One external link per line in the format Label|https://example.org"
 
 msgid "plugins.themes.ayarrasuli.skipToContent"
 msgstr "Skip to content"
@@ -146,6 +185,18 @@ msgstr "Install not available"
 msgid "plugins.themes.ayarrasuli.install.dismiss"
 msgstr "Dismiss install message"
 
+msgid "plugins.themes.ayarrasuli.install.helpTitle"
+msgstr "Install the App"
+
+msgid "plugins.themes.ayarrasuli.install.helpGeneric"
+msgstr "Open your browser menu and choose “Install app” or “Add to Home Screen”."
+
+msgid "plugins.themes.ayarrasuli.install.helpIos"
+msgstr "Tap the Share button in Safari, then choose “Add to Home Screen”."
+
+msgid "plugins.themes.ayarrasuli.install.helpAndroid"
+msgstr "Open the browser menu, then choose “Install app” or “Add to Home screen”."
+
 msgid "plugins.themes.ayarrasuli.colorMode.light"
 msgstr "Light mode"
 
@@ -172,6 +223,16 @@ msgstr "No issue is available yet."
 
 msgid "plugins.themes.ayarrasuli.footer.quickLinks"
 msgstr "Quick Links"
+
+msgid "plugins.themes.ayarrasuli.footer.information"
+msgstr "Information"
+
+
+msgid "plugins.themes.ayarrasuli.footer.publisher"
+msgstr "Publisher"
+
+msgid "plugins.themes.ayarrasuli.footer.hyperlinks"
+msgstr "HyperLink"
 
 msgid "plugins.themes.ayarrasuli.footer.contact"
 msgstr "Contact"
@@ -215,11 +276,6 @@ msgstr "Hero badge label"
 msgid "plugins.themes.ayarrasuli.option.heroBadgeLabel.description"
 msgstr "Short text shown in the hero badge. Leave empty to use locale default."
 
-msgid "plugins.themes.ayarrasuli.option.heroArabicTitle.label"
-msgstr "Hero Arabic title"
-
-msgid "plugins.themes.ayarrasuli.option.heroArabicTitle.description"
-msgstr "Optional Arabic accent next to the hero title. Leave empty to hide."
 
 msgid "plugins.themes.ayarrasuli.option.showHeroSearch.label"
 msgstr "Hero search"
@@ -272,6 +328,18 @@ msgstr "DOI Prefix"
 msgid "plugins.themes.ayarrasuli.hero.metricIndexing"
 msgstr "Indexing"
 
+msgid "plugins.themes.ayarrasuli.hero.metricReviewTime"
+msgstr "Review time"
+
+msgid "plugins.themes.ayarrasuli.footer.quickLinks"
+msgstr "Quick Links"
+
+msgid "plugins.themes.ayarrasuli.footer.links"
+msgstr "Footer links"
+
+msgid "plugins.themes.ayarrasuli.hero.metricIndexing"
+msgstr "Indexing"
+
 msgid "plugins.themes.ayarrasuli.hero.metricReview"
 msgstr "Review Time"
 
@@ -281,11 +349,6 @@ msgstr "e-ISSN"
 msgid "plugins.themes.ayarrasuli.hero.metricIssnPrint"
 msgstr "p-ISSN"
 
-msgid "plugins.themes.ayarrasuli.option.brandArabicAccent.label"
-msgstr "Brand Arabic accent"
-
-msgid "plugins.themes.ayarrasuli.option.brandArabicAccent.description"
-msgstr "Optional Arabic text next to the journal name in the navbar. Leave empty to hide."
 
 msgid "plugins.themes.ayarrasuli.article.backToIssue"
 msgstr "Back to Issue"
@@ -304,6 +367,24 @@ msgstr "Received"
 
 msgid "plugins.themes.ayarrasuli.article.accepted"
 msgstr "Accepted"
+
+msgid "plugins.themes.ayarrasuli.article.share"
+msgstr "Share"
+
+msgid "plugins.themes.ayarrasuli.article.shareWhatsapp"
+msgstr "WhatsApp"
+
+msgid "plugins.themes.ayarrasuli.article.shareX"
+msgstr "X"
+
+msgid "plugins.themes.ayarrasuli.article.shareEmail"
+msgstr "Email"
+
+msgid "plugins.themes.ayarrasuli.article.copyLink"
+msgstr "Copy Link"
+
+msgid "plugins.themes.ayarrasuli.article.linkCopied"
+msgstr "Link Copied"
 
 msgid "plugins.themes.ayarrasuli.article.abstract"
 msgstr "Abstract"
@@ -346,3 +427,54 @@ msgstr "Corresponding author"
 
 msgid "plugins.themes.ayarrasuli.article.fullTextPreview"
 msgstr "Full-Text Article Preview"
+
+msgid "plugins.themes.ayarrasuli.sidebar.quickActions"
+msgstr "Author Quick Actions"
+
+msgid "plugins.themes.ayarrasuli.sidebar.indexing"
+msgstr "Indexing & Abstracting"
+
+msgid "plugins.themes.ayarrasuli.sidebar.onlineSubmission"
+msgstr "Online Submission"
+
+msgid "plugins.themes.ayarrasuli.sidebar.authorGuidelines"
+msgstr "Author Guidelines"
+
+msgid "plugins.themes.ayarrasuli.sidebar.browseIssues"
+msgstr "Browse Issues"
+
+msgid "plugins.themes.ayarrasuli.option.articleTemplateUrl.label"
+msgstr "Article template URL"
+
+msgid "plugins.themes.ayarrasuli.option.articleTemplateUrl.description"
+msgstr "Download link for the article template (e.g. a .docx file). When empty, the sidebar template button links to the Author Guidelines page."
+
+msgid "plugins.themes.ayarrasuli.option.articleTemplateImageUrl.label"
+msgstr "Article template image URL"
+
+msgid "plugins.themes.ayarrasuli.option.articleTemplateImageUrl.description"
+msgstr "Image URL for the sidebar article-template button. Leave empty to use the theme default image."
+
+msgid "plugins.themes.ayarrasuli.article.doiLabel"
+msgstr "DOI"
+
+msgid "plugins.themes.ayarrasuli.a11y.recaptchaResponse"
+msgstr "reCAPTCHA response"
+
+msgid "plugins.themes.ayarrasuli.sidebar.articleTemplate"
+msgstr "Article Template"
+
+msgid "plugins.themes.ayarrasuli.sidebar.articleTemplateCta"
+msgstr "Download Article Template"
+
+msgid "plugins.themes.ayarrasuli.sidebar.articleTemplateDesc"
+msgstr "Use the official journal format to speed up the manuscript review process."
+
+msgid "plugins.themes.ayarrasuli.footer.mapTitle"
+msgstr "Location map"
+
+msgid "plugins.themes.ayarrasuli.footer.address"
+msgstr "Address"
+
+msgid "plugins.themes.ayarrasuli.footer.contactInfo"
+msgstr "Contact Info"

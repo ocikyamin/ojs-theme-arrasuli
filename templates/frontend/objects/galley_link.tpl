@@ -43,7 +43,7 @@
 	{/if}
 {/if}
 <a class="obj_galley_link {$type|escape}{if $isSupplementary} is_supplementary{/if} inline-flex items-center gap-2 min-h-[44px] px-3 py-2 rounded-md border border-maroon-900/15 dark:border-gold-500/25 bg-ivory-50 dark:bg-maroon-950/40 text-sm font-semibold text-maroon-900 dark:text-gold-200 hover:bg-maroon-900 hover:text-white dark:hover:bg-gold-500 dark:hover:text-maroon-950 transition-colors focus:outline-none focus:ring-2 focus:ring-gold-500" href="{if $remoteUrl}{$remoteUrl}{else}{url page=$page op="view" path=$path}{/if}"{if $id} id="{$id}"{/if}{if $labelledBy} aria-labelledby={$labelledBy}{/if}{if $remoteUrl} target="_blank" rel="noopener noreferrer"{/if}{if $onclick} onclick="{$onclick|escape}"{/if}>
-	<i class="bx {if $isSupplementary}bx-paperclip{else}bx-file-pdf{/if}" aria-hidden="true"></i>
+	<i class="bx {if $isSupplementary}bx-paperclip{else}bxs-file-pdf{/if}" aria-hidden="true"></i>
 	<span>{$galley->getGalleyLabel()|escape}</span>
 	{if $isRestricted}<i class="bx bx-lock-alt text-xs" aria-hidden="true"></i>{/if}
 </a>

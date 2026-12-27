@@ -1,3 +1,41 @@
+function initThemeOptionPlaceholders() {
+  const lang = (document.documentElement.lang || '').toLowerCase();
+  const id = lang.startsWith('id');
+  const map = {
+    primaryCtaLabel: id ? 'Contoh: Kirim Naskah' : 'Example: Submit Manuscript',
+    primaryCtaUrl: id ? 'Contoh: https://jurnal.contoh.ac.id/about/submissions' : 'Example: https://journal.example.org/about/submissions',
+    secondaryCtaLabel: id ? 'Contoh: Edisi Terkini' : 'Example: Current Issue',
+    secondaryCtaUrl: id ? 'Contoh: https://jurnal.contoh.ac.id/issue/current' : 'Example: https://journal.example.org/issue/current',
+    heroDoiPrefix: 'Contoh: 10.12345',
+    heroIndexing: id ? 'Contoh: DOAJ, SINTA, Google Scholar' : 'Example: DOAJ, SINTA, Google Scholar',
+    heroReviewTime: id ? 'Contoh: 4-8 minggu / Double Blind' : 'Example: 4-8 weeks / Double Blind',
+    heroBadgeLabel: id ? 'Contoh: AKREDITASI SINTA 4' : 'Example: PEER-REVIEWED OPEN ACCESS',
+    heroTitle: id ? 'Contoh: AR-RASULI: Jurnal Pendidikan Islam' : 'Example: Journal Title',
+    heroTagline: id ? 'Contoh: Jurnal Kajian Tarbiyah Islamiyah' : 'Example: Journal of Islamic Education Studies',
+    heroSubtitle: id ? 'Contoh: Deskripsi singkat fokus dan ruang lingkup jurnal.' : 'Example: Short description of the journal focus and scope.',
+    articleTemplateUrl: id ? 'Contoh: https://contoh.ac.id/template-artikel.docx' : 'Example: https://example.org/article-template.docx',
+    articleTemplateImageUrl: id ? 'Contoh: https://contoh.ac.id/gambar-template.png' : 'Example: https://example.org/template-image.png',
+    footerAddress: id ? 'Contoh: Jl. Contoh No. 1, Kota, Provinsi' : 'Example: 123 Example St., City, Country',
+    footerNote: id ? 'Contoh: Diterbitkan oleh Lembaga ...' : 'Example: Published by ...',
+    footerMapEmbed: id ? 'Tempel kode <iframe> Google Maps di sini' : 'Paste the Google Maps <iframe> embed code here',
+    footerHyperlinks: id ? 'Contoh: DOAJ|https://doaj.org' : 'Example: DOAJ|https://doaj.org'
+  };
+
+  const apply = () => {
+    Object.keys(map).forEach((name) => {
+      const selector = `input[name="${name}"], textarea[name="${name}"], input[name^="${name}-"], textarea[name^="${name}-"], input[name^="${name}["], textarea[name^="${name}["]`;
+      document.querySelectorAll(selector).forEach((el) => {
+        if (!el.getAttribute('placeholder')) el.setAttribute('placeholder', map[name]);
+      });
+    });
+  };
+
+  apply();
+  const observer = new MutationObserver(() => apply());
+  observer.observe(document.body, { childList: true, subtree: true });
+  setInterval(apply, 1500);
+}
+
 function initWizardErrorFocus() {
   if (!document.body || !document.body.classList.contains('pkp_page_submission')) return;
 
@@ -125,5 +163,10 @@ function initWizardErrorFocus() {
   setInterval(syncErrorNotice, 1200);
 }
 
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initWizardErrorFocus);
-else initWizardErrorFocus();
+function initThemeBackend() {
+  initWizardErrorFocus();
+  initThemeOptionPlaceholders();
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initThemeBackend);
+else initThemeBackend();

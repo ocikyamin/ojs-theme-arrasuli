@@ -27,6 +27,30 @@ echo json_encode([
     'theme_color' => '#3D0A14',
     'icons' => [
         [
+            'src' => $iconBase . '/icons/icon-192.png',
+            'sizes' => '192x192',
+            'type' => 'image/png',
+            'purpose' => 'any',
+        ],
+        [
+            'src' => $iconBase . '/icons/icon-512.png',
+            'sizes' => '512x512',
+            'type' => 'image/png',
+            'purpose' => 'any',
+        ],
+        [
+            'src' => $iconBase . '/icons/icon-maskable-192.png',
+            'sizes' => '192x192',
+            'type' => 'image/png',
+            'purpose' => 'maskable',
+        ],
+        [
+            'src' => $iconBase . '/icons/icon-maskable-512.png',
+            'sizes' => '512x512',
+            'type' => 'image/png',
+            'purpose' => 'maskable',
+        ],
+        [
             'src' => $iconBase . '/icons/icon-192.svg',
             'sizes' => '192x192',
             'type' => 'image/svg+xml',
@@ -36,7 +60,7 @@ echo json_encode([
             'src' => $iconBase . '/icons/icon-512.svg',
             'sizes' => '512x512',
             'type' => 'image/svg+xml',
-            'purpose' => 'any maskable',
+            'purpose' => 'any',
         ],
     ],
 ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);

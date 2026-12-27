@@ -21,9 +21,21 @@
 										{if !$smarty.foreach.services.last}{translate key="common.commaListSeparator"}{/if}
 									{/foreach}
 								</div>
-								<div class="name font-semibold text-ink-900 dark:text-ivory-50">{$mastheadUser['user']->getFullName()|escape}</div>
+								<div class="name font-semibold text-ink-900 dark:text-ivory-50">
+									{$mastheadUser['user']->getFullName()|escape}
+									{if $mastheadUser['user']->getData('orcid')}
+										<span class="orcid ml-1 align-middle">
+											<a href="{$mastheadUser['user']->getData('orcid')|escape}" target="_blank" rel="noopener noreferrer" aria-label="{translate key="common.editorialHistory.page.orcidLink" name=$mastheadUser['user']->getFullName()|escape}">
+												{if $mastheadUser['user']->hasVerifiedOrcid()}{$orcidIcon}{else}<span class="text-xs font-semibold text-maroon-800 dark:text-gold-300 underline">ORCID</span>{/if}
+											</a>
+										</span>
+									{/if}
+								</div>
 								{if !empty($mastheadUser['user']->getLocalizedData('affiliation'))}
 									<div class="affiliation text-sm text-ink-600 dark:text-ivory-50/75 mt-1">{$mastheadUser['user']->getLocalizedData('affiliation')|escape}</div>
+								{/if}
+								{if $mastheadUser['user']->getCountryLocalized()}
+									<div class="country text-sm text-ink-600 dark:text-ivory-50/75">{$mastheadUser['user']->getCountryLocalized()|escape}</div>
 								{/if}
 								{/strip}
 							</li>

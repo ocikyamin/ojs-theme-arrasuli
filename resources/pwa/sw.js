@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ayarrasuli-shell-v2';
+const CACHE_NAME = 'ayarrasuli-shell-v5';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

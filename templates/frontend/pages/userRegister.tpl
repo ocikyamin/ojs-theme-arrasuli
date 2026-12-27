@@ -123,7 +123,7 @@
 					<fieldset class="recaptcha_wrapper">
 						<div class="fields">
 							<div class="recaptcha">
-								<div class="g-recaptcha" data-sitekey="{$recaptchaPublicKey|escape}"></div><label for="g-recaptcha-response" style="display:none;" hidden>Recaptcha response</label>
+								<div class="g-recaptcha" data-sitekey="{$recaptchaPublicKey|escape}"></div><label for="g-recaptcha-response" hidden>{translate key="plugins.themes.ayarrasuli.a11y.recaptchaResponse"}</label>
 							</div>
 						</div>
 					</fieldset>

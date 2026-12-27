@@ -57,22 +57,22 @@ msgid "plugins.themes.ayarrasuli.option.heroSubtitle.description"
 msgstr "Supporting text below the hero title. Leave empty to use the journal description."
 
 msgid "plugins.themes.ayarrasuli.option.primaryCtaLabel.label"
-msgstr "Primary button label"
+msgstr "Primary button label (Submit Manuscript)"
 
 msgid "plugins.themes.ayarrasuli.option.primaryCtaUrl.label"
-msgstr "Primary button URL"
+msgstr "Primary button URL (Submit Manuscript)"
 
 msgid "plugins.themes.ayarrasuli.option.primaryCtaUrl.description"
 msgstr "Leave empty to use the default submissions page."
 
 msgid "plugins.themes.ayarrasuli.option.secondaryCtaLabel.label"
-msgstr "Secondary button label"
+msgstr "Secondary button label (Current Issue)"
 
 msgid "plugins.themes.ayarrasuli.option.secondaryCtaUrl.label"
-msgstr "Secondary button URL"
+msgstr "Secondary button URL (Current Issue)"
 
 msgid "plugins.themes.ayarrasuli.option.secondaryCtaUrl.description"
-msgstr "Leave empty to use the current issue page."
+msgstr "Leave empty to use the current issue page (Current Issue)."
 
 msgid "plugins.themes.ayarrasuli.option.showAnnouncements.label"
 msgstr "Announcements"
@@ -101,14 +101,20 @@ msgstr "Show install button"
 msgid "plugins.themes.ayarrasuli.option.footerAddress.label"
 msgstr "Footer address"
 
-msgid "plugins.themes.ayarrasuli.option.footerEmail.label"
-msgstr "Footer email"
-
-msgid "plugins.themes.ayarrasuli.option.footerPhone.label"
-msgstr "Footer phone"
-
 msgid "plugins.themes.ayarrasuli.option.footerNote.label"
 msgstr "Footer note"
+
+msgid "plugins.themes.ayarrasuli.option.footerMapEmbed.label"
+msgstr "Footer map embed"
+
+msgid "plugins.themes.ayarrasuli.option.footerMapEmbed.description"
+msgstr "Paste only the Google Maps embed link (src URL), without the iframe tag."
+
+msgid "plugins.themes.ayarrasuli.option.footerHyperlinks.label"
+msgstr "Footer hyperlinks"
+
+msgid "plugins.themes.ayarrasuli.option.footerHyperlinks.description"
+msgstr "One external link per line in the format Label|https://example.org"
 
 msgid "plugins.themes.ayarrasuli.skipToContent"
 msgstr "Skip to content"
@@ -146,6 +152,18 @@ msgstr "Install not available"
 msgid "plugins.themes.ayarrasuli.install.dismiss"
 msgstr "Dismiss install message"
 
+msgid "plugins.themes.ayarrasuli.install.helpTitle"
+msgstr "Install the App"
+
+msgid "plugins.themes.ayarrasuli.install.helpGeneric"
+msgstr "Open your browser menu and choose “Install app” or “Add to Home Screen”."
+
+msgid "plugins.themes.ayarrasuli.install.helpIos"
+msgstr "Tap the Share button in Safari, then choose “Add to Home Screen”."
+
+msgid "plugins.themes.ayarrasuli.install.helpAndroid"
+msgstr "Open the browser menu, then choose “Install app” or “Add to Home screen”."
+
 msgid "plugins.themes.ayarrasuli.colorMode.light"
 msgstr "Light mode"
 
@@ -172,6 +190,16 @@ msgstr "No issue is available yet."
 
 msgid "plugins.themes.ayarrasuli.footer.quickLinks"
 msgstr "Quick Links"
+
+msgid "plugins.themes.ayarrasuli.footer.information"
+msgstr "Information"
+
+
+msgid "plugins.themes.ayarrasuli.footer.publisher"
+msgstr "Publisher"
+
+msgid "plugins.themes.ayarrasuli.footer.hyperlinks"
+msgstr "HyperLink"
 
 msgid "plugins.themes.ayarrasuli.footer.contact"
 msgstr "Contact"
@@ -215,11 +243,6 @@ msgstr "Hero badge label"
 msgid "plugins.themes.ayarrasuli.option.heroBadgeLabel.description"
 msgstr "Short text shown in the hero badge. Leave empty to use locale default."
 
-msgid "plugins.themes.ayarrasuli.option.heroArabicTitle.label"
-msgstr "Hero Arabic title"
-
-msgid "plugins.themes.ayarrasuli.option.heroArabicTitle.description"
-msgstr "Optional Arabic accent next to the hero title. Leave empty to hide."
 
 msgid "plugins.themes.ayarrasuli.option.showHeroSearch.label"
 msgstr "Hero search"
@@ -272,6 +295,9 @@ msgstr "DOI Prefix"
 msgid "plugins.themes.ayarrasuli.hero.metricIndexing"
 msgstr "Indexing"
 
+msgid "plugins.themes.ayarrasuli.hero.metricReviewTime"
+msgstr "Review time"
+
 msgid "plugins.themes.ayarrasuli.hero.metricReview"
 msgstr "Review Time"
 
@@ -281,11 +307,6 @@ msgstr "e-ISSN"
 msgid "plugins.themes.ayarrasuli.hero.metricIssnPrint"
 msgstr "p-ISSN"
 
-msgid "plugins.themes.ayarrasuli.option.brandArabicAccent.label"
-msgstr "Brand Arabic accent"
-
-msgid "plugins.themes.ayarrasuli.option.brandArabicAccent.description"
-msgstr "Optional Arabic text next to the journal name in the navbar. Leave empty to hide."
 
 msgid "plugins.themes.ayarrasuli.article.backToIssue"
 msgstr "Back to Issue"
@@ -304,6 +325,24 @@ msgstr "Received"
 
 msgid "plugins.themes.ayarrasuli.article.accepted"
 msgstr "Accepted"
+
+msgid "plugins.themes.ayarrasuli.article.share"
+msgstr "Share"
+
+msgid "plugins.themes.ayarrasuli.article.shareWhatsapp"
+msgstr "WhatsApp"
+
+msgid "plugins.themes.ayarrasuli.article.shareX"
+msgstr "X"
+
+msgid "plugins.themes.ayarrasuli.article.shareEmail"
+msgstr "Email"
+
+msgid "plugins.themes.ayarrasuli.article.copyLink"
+msgstr "Copy Link"
+
+msgid "plugins.themes.ayarrasuli.article.linkCopied"
+msgstr "Link Copied"
 
 msgid "plugins.themes.ayarrasuli.article.abstract"
 msgstr "Abstract"
@@ -346,3 +385,19 @@ msgstr "Corresponding author"
 
 msgid "plugins.themes.ayarrasuli.article.fullTextPreview"
 msgstr "Full-Text Article Preview"
+
+msgid "plugins.themes.ayarrasuli.option.issnPlaceholder.label"
+msgstr "ISSN placeholder"
+
+msgid "plugins.themes.ayarrasuli.option.issnPlaceholder.description"
+msgstr "Text shown when E-ISSN/P-ISSN is empty (example: xxxx-xxxx)."
+
+
+msgid "plugins.themes.ayarrasuli.footer.mapTitle"
+msgstr "Location map"
+
+msgid "plugins.themes.ayarrasuli.footer.address"
+msgstr "Address"
+
+msgid "plugins.themes.ayarrasuli.footer.contactInfo"
+msgstr "Contact Info"

@@ -21,10 +21,12 @@
 	{if $ayEnablePwa}
 		{capture assign="ayPwaName"}{if $currentContext}{$currentContext->getLocalizedName()}{else}{$siteTitle|default:$applicationName}{/if}{/capture}
 		{capture assign="ayHomeUrlForManifest"}{url page="index" router=PKP\core\PKPApplication::ROUTE_PAGE}{/capture}
-		<link rel="manifest" href="{$baseUrl}/plugins/themes/ayarrasuli/resources/pwa/manifest.php?start={$ayHomeUrlForManifest|escape:"url"}&amp;scope={$ayHomeUrlForManifest|escape:"url"}&amp;name={$ayPwaName|escape:"url"}&amp;short={$ayPwaName|truncate:24:""|escape:"url"}">
+		{capture assign="ayPwaScopeForManifest"}{if $currentContext}{$baseUrl}/index.php/{$currentContext->getPath()}/{else}{$baseUrl}/{/if}{/capture}
+		<link rel="manifest" href="{$baseUrl}/plugins/themes/ayarrasuli/resources/pwa/manifest.php?start={$ayHomeUrlForManifest|escape:"url"}&amp;scope={$ayPwaScopeForManifest|escape:"url"}&amp;name={$ayPwaName|escape:"url"}&amp;short={$ayPwaName|truncate:24:""|escape:"url"}">
 	{/if}
+	<link rel="icon" href="{$baseUrl}/plugins/themes/ayarrasuli/resources/pwa/icons/icon-192.png" type="image/png" sizes="192x192">
 	<link rel="icon" href="{$baseUrl}/plugins/themes/ayarrasuli/resources/pwa/icons/icon-192.svg" type="image/svg+xml">
-	<link rel="apple-touch-icon" href="{$baseUrl}/plugins/themes/ayarrasuli/resources/pwa/icons/icon-192.svg">
+	<link rel="apple-touch-icon" href="{$baseUrl}/plugins/themes/ayarrasuli/resources/pwa/icons/icon-192.png">
 
 	{assign var=ayDefaultMode value=$activeTheme->getOption('defaultColorMode')}
 	{if !$ayDefaultMode}{assign var=ayDefaultMode value='light'}{/if}

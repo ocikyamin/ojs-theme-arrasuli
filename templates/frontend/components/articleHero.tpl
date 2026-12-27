@@ -31,6 +31,17 @@
 			{/if}
 		</nav>
 
+		{assign var=ayIssueCover value=$issue->getLocalizedCoverImageUrl()}
+		<div class="{if $ayIssueCover}grid gap-6 sm:gap-8 md:grid-cols-[auto,1fr] md:items-start{/if}">
+			{if $ayIssueCover}
+				<a class="cover block w-36 sm:w-44 md:w-48 mx-auto md:mx-0 shrink-0" href="{url page="issue" op="view" path=$issue->getBestIssueId()}">
+					{capture assign="ayIssueCoverAlt"}{translate key="issue.viewIssueIdentification" identification=$issue->getIssueIdentification()|escape}{/capture}
+					<img class="w-full h-auto rounded-lg border border-gold-500/40 shadow-2xl" src="{$ayIssueCover|escape}" alt="{$issue->getLocalizedCoverImageAltText()|escape|default:$ayIssueCoverAlt}">
+				</a>
+			{/if}
+
+			<div class="min-w-0">
+
 		<div class="flex flex-wrap items-center gap-2 sm:gap-3 mb-5">
 			{if $section}
 				<span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-maroon-900/80 border border-gold-500/50 text-gold-300 font-label text-label-sm uppercase tracking-wider">
@@ -52,7 +63,7 @@
 		</div>
 
 		<div class="max-w-4xl">
-			<h1 class="font-display text-display-lg-mobile md:text-display-lg text-glossy-gold tracking-tight break-words">
+			<h1 class="font-display text-display-lg-mobile md:text-display-lg text-surface-white tracking-tight break-words">
 				{$publication->getLocalizedTitle(null, 'html')|strip_unsafe_html}
 			</h1>
 			{if $publication->getLocalizedData('subtitle')}
@@ -110,6 +121,16 @@
 							{if $authorAffiliation}
 								<p class="text-sm text-ivory-50/80 break-words">{$authorAffiliation|escape}</p>
 							{/if}
+							{assign var=ayAuthorBio value=$author->getLocalizedData('biography')}
+							{if $ayAuthorBio|strip_tags|trim}
+								<details class="ay-author-bio mt-2">
+									<summary class="inline-flex items-center gap-1.5 cursor-pointer list-none text-xs font-semibold text-gold-400 hover:text-gold-300 min-h-[28px]">
+										<i class="bx bx-chevron-down transition-transform" aria-hidden="true"></i>
+										<span>{translate key="submission.authorBiography"}</span>
+									</summary>
+									<div class="mt-2 text-sm text-ivory-50/80 leading-relaxed">{$ayAuthorBio|strip_unsafe_html}</div>
+								</details>
+							{/if}
 						</div>
 					</div>
 				{/foreach}
@@ -129,6 +150,12 @@
 					<span>{translate key="plugins.themes.ayarrasuli.article.received"}: {$publication->getData('dateSubmitted')|date_format:$dateFormatShort}</span>
 				</span>
 			{/if}
+			{if $publication->getData('dateAccepted')}
+				<span class="inline-flex items-center gap-2 tabular-nums">
+					<i class="bx bx-check-circle text-gold-400" aria-hidden="true"></i>
+					<span>{translate key="plugins.themes.ayarrasuli.article.accepted"}: {$publication->getData('dateAccepted')|date_format:$dateFormatShort}</span>
+				</span>
+			{/if}
 			{if $doiObject}
 				{assign var="doiUrl" value=$doiObject->getData('resolvingUrl')|escape}
 				<a href="{$doiUrl}" class="inline-flex items-center gap-2 text-gold-400 hover:text-gold-300 break-all">
@@ -136,6 +163,9 @@
 					<span>{$doiUrl}</span>
 				</a>
 			{/if}
+		</div>
+
+			</div>
 		</div>
 	</div>
 </section>
